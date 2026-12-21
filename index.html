@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Art Code · Veja a página da sua empresa antes de pagar</title>
+<meta name="description" content="Responda algumas perguntas e receba um modelo da página da sua empresa, com o seu nome. Não gostou? Sem compromisso.">
+<meta property="og:title" content="Veja a página da sua empresa pronta antes de decidir">
+<meta property="og:description" content="Responda algumas perguntas e receba um modelo com o nome da sua empresa. Sem compromisso.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root {
+  --black: #000; --ink: #0A0A0A; --char: #141414; --line-d: #242424;
+  --white: #fff; --paper: #F6F5F3; --line: #E6E4E0; --muted: #5E5E5E; --muted-d: #9A9A9A;
+  --red: #D0021B; --red-h: #9B0A1A; --red-lt: #FF4A5E;
+  --f: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: hidden; overflow-x: clip; }
+body { margin: 0; background: var(--black); color: var(--white); font-family: var(--f); font-size: 17px; line-height: 1.6; }
+img, video, svg { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.disp { font-weight: 900; font-stretch: 125%; letter-spacing: -.035em; line-height: .98; margin: 0; }
+.disp em { font-style: normal; color: var(--red); }
+.kick { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin-bottom: 18px; }
+.kick::before { content: ""; width: 26px; height: 2px; background: var(--red); }
+.on-dark .kick { color: var(--red-lt); } .on-dark .kick::before { background: var(--red-lt); }
+.lede { font-size: 19px; color: var(--muted); max-width: 620px; margin: 22px 0 0; }
+.on-dark .lede { color: #BDBDBD; }
+
+/* ---------- botões (brilho a cada 3,6 s, seta gira -45°, sobe 3 px) ---------- */
+.btn { position: relative; display: inline-flex; align-items: center; gap: 14px; border: 0; border-radius: 999px; padding: 10px 10px 10px 26px; font-weight: 800; font-size: 16.5px; letter-spacing: -.01em; text-decoration: none; cursor: pointer; overflow: hidden; isolation: isolate; transition: transform .35s var(--ease), background .25s, box-shadow .35s; white-space: nowrap; }
+.btn:hover { transform: translateY(-3px); }
+.btn .ar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; transition: transform .45s var(--ease); }
+.btn:hover .ar { transform: rotate(-45deg); }
+.btn-red { background: var(--red); color: #fff; box-shadow: 0 18px 40px -16px rgba(208, 2, 27, .8); }
+.btn-red:hover { background: var(--red-h); }
+.btn-red .ar { background: #fff; color: var(--red); }
+.btn-white { background: #fff; color: #000; }
+.btn-white .ar { background: #000; color: #fff; }
+.btn-line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .3); padding: 18px 26px; }
+.btn-line:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+.shine::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .5) 50%, transparent 65%); transform: translateX(-130%); animation: shine 3.6s ease-in-out infinite; }
+@keyframes shine { 0%, 55% { transform: translateX(-130%); } 85%, 100% { transform: translateX(130%); } }
+.btn-big { font-size: 18.5px; padding: 12px 12px 12px 30px; }
+.btn-big .ar { width: 50px; height: 50px; }
+
+/* ---------- topo ---------- */
+.top { position: sticky; top: 0; z-index: 40; background: rgba(0, 0, 0, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line-d); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; font-stretch: 125%; font-size: 20px; letter-spacing: -.02em; }
+.brand img { width: 34px; height: 34px; }
+.top .btn { font-size: 14px; padding: 6px 6px 6px 18px; gap: 10px; }
+.top .btn .ar { width: 32px; height: 32px; }
+
+/* ---------- hero + VSL ---------- */
+.hero { position: relative; padding: 70px 0 90px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(70% 70% at 50% 30%, #000, transparent); -webkit-mask-image: radial-gradient(70% 70% at 50% 30%, #000, transparent); }
+.hero::after { content: ""; position: absolute; width: 1100px; height: 700px; left: 50%; top: -260px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(208, 2, 27, .35), transparent); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; text-align: center; }
+.pill { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line-d); background: rgba(255, 255, 255, .04); border-radius: 999px; padding: 8px 16px; font-size: 14px; color: #D6D6D6; }
+.pill i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--red-lt); }
+.pill i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--red-lt); animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite; }
+@keyframes ping { 75%, 100% { transform: scale(3); opacity: 0; } }
+.hero h1 { font-size: clamp(34px, 5.3vw, 74px); margin: 28px auto 0; max-width: 1060px; }
+.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero h1 .ln > span { display: block; animation: up 1s var(--ease) both; animation-delay: calc(.1s + var(--l) * .12s); }
+@keyframes up { from { transform: translateY(110%); } }
+.hero .sub { font-size: clamp(17px, 2vw, 20px); color: #C4C4C4; max-width: 680px; margin: 26px auto 0; animation: fade .8s ease .6s both; }
+@keyframes fade { from { opacity: 0; transform: translateY(12px); } }
+.vsl { position: relative; margin: 46px auto 0; max-width: 900px; border-radius: 22px; overflow: hidden; background: #0D0D0D; box-shadow: 0 0 0 1px #2A2A2A, 0 60px 120px -40px rgba(208, 2, 27, .55); aspect-ratio: 16 / 9; animation: fade .9s ease .8s both; }
+.vsl video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.vsl-ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; background: radial-gradient(60% 80% at 50% 40%, #2A0006, #0A0A0A); cursor: pointer; border: 0; padding: 0; width: 100%; }
+.vsl-ph .play { width: 96px; height: 96px; border-radius: 50%; background: var(--red); display: grid; place-items: center; margin: 0 auto 18px; position: relative; box-shadow: 0 20px 50px -10px rgba(208, 2, 27, .8); transition: transform .4s var(--ease); }
+.vsl-ph:hover .play { transform: scale(1.08); }
+.vsl-ph .play::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 2px solid rgba(208, 2, 27, .6); animation: ring 2s ease-out infinite; }
+@keyframes ring { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+.vsl-ph b { display: block; font-size: 22px; font-weight: 900; font-stretch: 125%; letter-spacing: -.02em; }
+.vsl-ph small { color: #A8A8A8; font-size: 14.5px; }
+.vsl-ph .soon { display: none; }
+.vsl.no-video .vsl-ph .play { background: #333; box-shadow: none; } .vsl.no-video .vsl-ph .play::before { display: none; }
+.vsl.no-video .vsl-ph .soon { display: block; } .vsl.no-video .vsl-ph .ready { display: none; }
+.vsl.playing .vsl-ph { display: none; }
+.hero-cta { margin-top: 38px; display: flex; flex-direction: column; align-items: center; gap: 14px; animation: fade .8s ease 1s both; }
+.hero-cta small { color: var(--muted-d); font-size: 14px; }
+.hero-cta small b { color: #fff; }
+
+/* faixa de ramos */
+.band { background: var(--red); overflow: hidden; padding: 20px 0; }
+.band-track { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+.band-track span { display: flex; align-items: center; gap: 30px; padding-right: 30px; font-weight: 900; font-stretch: 125%; font-size: 26px; letter-spacing: -.02em; white-space: nowrap; }
+.band-track i { width: 10px; height: 10px; background: #000; border-radius: 50%; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* seções */
+.sec { padding: 120px 0; position: relative; }
+.paper { background: var(--paper); color: var(--black); }
+.white { background: #fff; color: var(--black); }
+.sec h2 { font-size: clamp(34px, 5vw, 64px); }
+.head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: end; margin-bottom: 60px; }
+.head .lede { margin: 0; }
+
+/* entrada em sequência */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--d, 0) * 70ms); }
+.rv.in { opacity: 1; transform: none; }
+
+/* 3 perguntas */
+.qs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.q { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 30px 28px 28px; overflow: hidden; }
+.q::after { content: ""; position: absolute; left: 28px; right: 28px; bottom: 0; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.q:hover::after { transform: scaleX(1); }
+.q .n { font-weight: 900; font-stretch: 125%; font-size: 15px; color: var(--muted); }
+.q .mark { position: absolute; top: 24px; right: 24px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #F1F0EE; color: #000; font-weight: 900; font-size: 22px; transition: background .5s, color .5s, transform .6s var(--ease); }
+.q.ok .mark { background: var(--red); color: #fff; transform: rotate(360deg); }
+.q .mark .c { display: none; } .q.ok .mark .c { display: block; } .q.ok .mark .x { display: none; }
+.q h3 { margin: 40px 0 10px; font-size: 30px; font-weight: 900; font-stretch: 125%; letter-spacing: -.03em; line-height: 1.05; }
+.q p { margin: 0; color: var(--muted); font-size: 16px; }
+.q .ans { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); font-weight: 700; font-size: 15.5px; color: #000; opacity: 0; transform: translateY(8px); transition: opacity .6s, transform .6s var(--ease); }
+.q.ok .ans { opacity: 1; transform: none; }
+.q .ans span { color: var(--red); }
+.qs-foot { margin-top: 34px; font-size: 19px; font-weight: 700; max-width: 760px; }
+.qs-foot b { color: var(--red); }
+
+/* o "quanto custa?" */
+.chat-sec .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.chats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.chat { background: #0E1512; border-radius: 26px; padding: 14px; border: 1px solid #1F2A25; min-height: 430px; display: flex; flex-direction: column; }
+.chat-top { display: flex; align-items: center; gap: 10px; padding: 4px 6px 14px; border-bottom: 1px solid #1F2A25; margin-bottom: 14px; font-size: 13.5px; }
+.chat-top .av { width: 34px; height: 34px; border-radius: 50%; background: #2A3A33; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.chat-top small { display: block; color: #8BA298; font-size: 11.5px; }
+.chat-top .tag { margin-left: auto; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #2A2A2A; color: #CFCFCF; }
+.chat.good .chat-top .tag { background: var(--red); color: #fff; }
+.msgs { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.msg { max-width: 86%; padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.35; opacity: 0; transform: translateY(10px) scale(.97); transition: opacity .4s, transform .4s var(--ease); }
+.msg.show { opacity: 1; transform: none; }
+.msg.in { background: #1F2C27; align-self: flex-start; border-top-left-radius: 4px; }
+.msg.out { background: #005C4B; align-self: flex-end; border-top-right-radius: 4px; }
+.msg small { display: block; text-align: right; font-size: 10.5px; color: #9FB8AE; margin-top: 2px; }
+.msg.sys { align-self: center; background: transparent; color: #8BA298; font-size: 12.5px; font-style: italic; }
+.msg.end { align-self: center; background: #2A0006; color: #FF8D99; font-weight: 800; font-size: 13px; border-radius: 99px; }
+.msg.win { align-self: center; background: var(--red); color: #fff; font-weight: 800; font-size: 13px; border-radius: 99px; }
+.chat-sec p.big { font-size: 22px; font-weight: 700; line-height: 1.4; margin: 26px 0 0; max-width: 520px; }
+.chat-sec p.big b { color: var(--red-lt); }
+
+/* celular: o link na bio vira a página */
+.demo .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: center; }
+.phone { position: relative; width: 330px; height: 670px; margin: 0 auto; border-radius: 48px; background: #000; padding: 12px; box-shadow: 0 0 0 2px #222, 0 70px 120px -40px rgba(0, 0, 0, .55), 0 0 0 10px #F0EEEB; }
+.phone::before { content: ""; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 92px; height: 26px; border-radius: 20px; background: #000; z-index: 5; }
+.screen { position: relative; width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #fff; color: #111; }
+.ig { position: absolute; inset: 0; padding: 58px 18px 18px; transition: transform .8s var(--ease), opacity .8s; }
+.ig-top { display: flex; align-items: center; gap: 16px; }
+.ig-av { width: 74px; height: 74px; border-radius: 50%; background: conic-gradient(#FEDA75, #FA7E1E, #D62976, #962FBF, #FEDA75); padding: 3px; flex: none; }
+.ig-av span { width: 100%; height: 100%; border-radius: 50%; background: #111; border: 3px solid #fff; display: grid; place-items: center; color: #fff; font-weight: 900; font-stretch: 125%; font-size: 22px; }
+.ig-num { display: grid; grid-template-columns: repeat(3, 1fr); flex: 1; text-align: center; font-size: 11px; color: #555; }
+.ig-num b { display: block; font-size: 16px; color: #111; }
+.ig-name { margin-top: 12px; font-weight: 800; font-size: 14px; }
+.ig-bio { font-size: 13px; color: #333; line-height: 1.4; }
+.ig-link { position: relative; display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: #00376B; }
+.ig-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; }
+.ig-btns span { background: #EFEFEF; border-radius: 8px; text-align: center; font-size: 12.5px; font-weight: 700; padding: 7px; }
+.ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 16px -18px 0; }
+.ig-grid i { aspect-ratio: 1; background: #DDD; }
+.ig-grid i:nth-child(3n+1) { background: #CFC9C0; } .ig-grid i:nth-child(4n) { background: #B9B2A7; } .ig-grid i:nth-child(5) { background: #222; }
+.tap { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: rgba(208, 2, 27, .35); border: 2px solid var(--red); left: 40px; top: 228px; transform: scale(0); opacity: 0; pointer-events: none; z-index: 4; }
+.phone.tap-on .tap { animation: tapA .9s ease forwards; }
+@keyframes tapA { 0% { transform: scale(.3); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+.lp { position: absolute; inset: 0; background: #0A0A0A; color: #fff; transform: translateY(100%); transition: transform .8s var(--ease); overflow: hidden; }
+.phone.page .lp { transform: none; }
+.phone.page .ig { transform: translateY(-12%); opacity: 0; }
+.lp-hero { padding: 64px 18px 22px; background: radial-gradient(90% 70% at 70% 0%, rgba(208, 2, 27, .55), transparent 70%); }
+.lp-hero .t { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FF8D99; }
+.lp-hero h4 { margin: 8px 0 0; font-weight: 900; font-stretch: 125%; font-size: 27px; line-height: 1; letter-spacing: -.03em; }
+.lp-hero p { margin: 10px 0 0; font-size: 12.5px; color: #BDBDBD; line-height: 1.4; }
+.lp-row { margin: 0 14px 10px; background: #161616; border: 1px solid #262626; border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; font-size: 12.5px; }
+.lp-row b { display: block; font-size: 13.5px; }
+.lp-row small { color: #9A9A9A; }
+.lp-row .ic { width: 34px; height: 34px; border-radius: 10px; background: #2A0006; color: #FF8D99; display: grid; place-items: center; flex: none; font-weight: 900; }
+.lp-cta { position: absolute; left: 14px; right: 14px; bottom: 16px; background: var(--red); border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 800; overflow: hidden; isolation: isolate; }
+.lp-cta small { display: block; font-weight: 600; font-size: 11px; color: #FFD3D9; }
+.lp-cta .w { width: 34px; height: 34px; border-radius: 10px; background: #000; display: grid; place-items: center; }
+.lp > * { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .6s var(--ease); }
+.phone.page .lp > * { opacity: 1; transform: none; }
+.phone.page .lp > *:nth-child(1) { transition-delay: .35s; } .phone.page .lp > *:nth-child(2) { transition-delay: .6s; }
+.phone.page .lp > *:nth-child(3) { transition-delay: .75s; } .phone.page .lp > *:nth-child(4) { transition-delay: .9s; }
+.phone.page .lp > *:nth-child(5) { transition-delay: 1.2s; }
+.demo-list { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 0; }
+.demo-list li { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.demo-list li::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.demo-list li:hover::after { transform: scaleX(1); }
+.demo-list .i { width: 46px; height: 46px; border-radius: 14px; background: #000; color: #fff; display: grid; place-items: center; }
+.demo-list b { display: block; font-size: 18px; }
+.demo-list span { color: var(--muted); font-size: 15.5px; }
+
+/* modelos por ramo */
+.models { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.model { border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid var(--line); transition: transform .5s var(--ease), box-shadow .5s; }
+.model:hover { transform: translateY(-6px); box-shadow: 0 40px 70px -40px rgba(0, 0, 0, .45); }
+.m-bar { display: flex; gap: 5px; padding: 10px 12px; background: #F1F0EE; align-items: center; }
+.m-bar i { width: 8px; height: 8px; border-radius: 50%; background: #D0CECA; }
+.m-bar span { margin-left: 8px; flex: 1; background: #fff; border-radius: 8px; font-size: 11px; color: #777; padding: 3px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-view { height: 300px; overflow: hidden; position: relative; }
+.m-scroll { animation: mscroll 14s ease-in-out infinite; }
+.model:nth-child(2) .m-scroll { animation-delay: -4s; } .model:nth-child(3) .m-scroll { animation-delay: -8s; }
+@keyframes mscroll { 0%, 12% { transform: translateY(0); } 45%, 60% { transform: translateY(-260px); } 92%, 100% { transform: translateY(0); } }
+.mm-hero { height: 220px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; }
+.mm-hero small { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.mm-hero b { font-size: 24px; line-height: 1.02; font-weight: 900; font-stretch: 110%; letter-spacing: -.02em; margin-top: 6px; }
+.mm-hero span { margin-top: 12px; align-self: flex-start; font-size: 11px; font-weight: 800; padding: 7px 12px; border-radius: 99px; }
+.mm-body { padding: 16px; display: grid; gap: 8px; }
+.mm-body div { height: 60px; border-radius: 10px; background: #F1F0EE; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 12px; font-weight: 700; color: #333; }
+.mm-body div i { width: 36px; height: 36px; border-radius: 9px; flex: none; }
+.mm-1 .mm-hero { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, .75)), linear-gradient(135deg, #3F5E73, #1B2A35 60%, #0E161C); }
+.mm-1 .mm-hero span { background: #E8B04A; color: #1B1206; } .mm-1 .mm-body i { background: #3F5E73; }
+.mm-2 .mm-hero { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, .7)), linear-gradient(135deg, #2F6B5A, #173D33 60%, #0B201B); }
+.mm-2 .mm-hero span { background: #E6CF95; color: #13261F; } .mm-2 .mm-body i { background: #2F6B5A; }
+.mm-3 .mm-hero { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, .7)), linear-gradient(135deg, #C77D4A, #7A3F1E 60%, #3A1B0B); }
+.mm-3 .mm-hero span { background: #fff; color: #3A1B0B; } .mm-3 .mm-body i { background: #C77D4A; }
+.m-cap { padding: 18px 20px 20px; border-top: 1px solid var(--line); }
+.m-cap b { display: block; font-size: 18px; }
+.m-cap span { color: var(--muted); font-size: 14.5px; }
+.models-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+/* como funciona */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
+.step { position: relative; border: 1px solid var(--line-d); border-radius: 22px; padding: 28px 24px; background: var(--char); overflow: hidden; }
+.step .num { font-weight: 900; font-stretch: 125%; font-size: 76px; line-height: .8; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px var(--red-lt); }
+.step h3 { margin: 26px 0 8px; font-size: 21px; font-weight: 800; line-height: 1.2; }
+.step p { margin: 0; color: var(--muted-d); font-size: 15px; }
+.step .bar { margin-top: 22px; height: 4px; background: #262626; border-radius: 4px; overflow: hidden; }
+.step .bar i { display: block; height: 100%; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform 1.4s var(--ease); transition-delay: calc(var(--d) * 250ms + .3s); }
+.step.in .bar i { transform: scaleX(1); }
+.step .t { margin-top: 10px; font-size: 13px; font-weight: 700; color: #fff; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+.nums div { border-top: 2px solid var(--red); padding-top: 16px; }
+.nums b { display: block; font-weight: 900; font-stretch: 125%; font-size: 54px; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.nums span { color: var(--muted-d); font-size: 15px; }
+
+/* garantia */
+.guar { background: var(--red); color: #fff; overflow: hidden; position: relative; }
+.guar::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(0, 0, 0, .08) 0 22px, transparent 22px 44px); background-size: 200% 200%; animation: stripes 18s linear infinite; }
+@keyframes stripes { to { background-position: 124px 0; } }
+.guar .wrap { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; align-items: center; }
+.guar h2 { font-size: clamp(38px, 6vw, 82px); }
+.guar h2 em { color: #000; }
+.guar p { font-size: 19px; font-weight: 600; margin: 22px 0 0; max-width: 560px; color: #FFE3E6; }
+.stamp { width: 260px; height: 260px; margin-left: auto; border-radius: 50%; background: #000; display: grid; place-items: center; position: relative; }
+.stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 24s linear infinite; }
+.stamp text { font-size: 13.5px; font-weight: 800; letter-spacing: .22em; fill: #fff; font-family: var(--f); }
+.stamp b { font-weight: 900; font-stretch: 125%; font-size: 30px; line-height: 1; text-align: center; letter-spacing: -.03em; }
+.stamp b span { display: block; font-size: 14px; color: var(--red-lt); letter-spacing: 0; margin-top: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* honestidade */
+.honest { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.hcol { border-radius: 22px; padding: 30px; border: 1px solid var(--line); background: #fff; }
+.hcol.dark { background: #000; color: #fff; border-color: #000; }
+.hcol h3 { margin: 0 0 18px; font-size: 26px; font-weight: 900; font-stretch: 125%; letter-spacing: -.03em; }
+.hcol ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hcol li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
+.hcol li i { width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 900; margin-top: 1px; background: #EFEDEA; color: #777; }
+.hcol.dark li i { background: var(--red); color: #fff; }
+
+/* dúvidas */
+.faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
+.fq { border-bottom: 1px solid var(--line); }
+.fq button { width: 100%; background: none; border: 0; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left; font-weight: 800; font-size: 19px; cursor: pointer; color: #000; }
+.fq button i { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1.5px solid #000; display: grid; place-items: center; font-style: normal; font-size: 20px; transition: transform .4s var(--ease), background .3s, color .3s, border-color .3s; }
+.fq.open button i { transform: rotate(45deg); background: var(--red); color: #fff; border-color: var(--red); }
+.fq .a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.fq.open .a { grid-template-rows: 1fr; }
+.fq .a > div { overflow: hidden; }
+.fq .a p { margin: 0 0 22px; color: var(--muted); max-width: 640px; }
+
+/* ---------- formulário (uma pergunta por tela) ---------- */
+.form-sec { padding: 110px 0 120px; background: #000; position: relative; overflow: hidden; }
+.form-sec::before { content: ""; position: absolute; width: 900px; height: 900px; right: -400px; top: -300px; background: radial-gradient(closest-side, rgba(208, 2, 27, .28), transparent); }
+.form-sec .wrap { position: relative; display: grid; grid-template-columns: .85fr 1.15fr; gap: 60px; align-items: start; }
+.form-side h2 { font-size: clamp(36px, 5vw, 62px); }
+.form-side ul { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 12px; color: #CFCFCF; }
+.form-side li { display: flex; gap: 12px; align-items: center; }
+.form-side li i { width: 26px; height: 26px; border-radius: 50%; background: var(--red); display: grid; place-items: center; flex: none; }
+.app { position: relative; background: #fff; color: #000; border-radius: 28px; min-height: 560px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 60px 120px -50px rgba(208, 2, 27, .6); }
+.app-top { padding: 22px 28px 0; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--muted); }
+.app-top b { color: #000; }
+.app-prog { height: 4px; background: #EEE; margin: 14px 28px 0; border-radius: 4px; overflow: hidden; }
+.app-prog i { display: block; height: 100%; width: 0; background: var(--red); transition: width .6s var(--ease); }
+.app-body { position: relative; flex: 1; padding: 34px 28px 20px; }
+.scr { animation: scrIn .5s var(--ease) both; }
+.scr.back { animation-name: scrBack; }
+@keyframes scrIn { from { opacity: 0; transform: translateX(36px); } }
+@keyframes scrBack { from { opacity: 0; transform: translateX(-36px); } }
+.scr .grp { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.scr h3 { margin: 10px 0 6px; font-size: clamp(24px, 3vw, 31px); font-weight: 900; font-stretch: 115%; letter-spacing: -.025em; line-height: 1.1; }
+.scr .help { margin: 0 0 22px; color: var(--muted); font-size: 15.5px; }
+.opts { display: grid; gap: 10px; }
+.opts.two { grid-template-columns: 1fr 1fr; }
+.opt { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 15px 16px; font-size: 16px; font-weight: 700; cursor: pointer; transition: border-color .2s, background .2s, transform .25s var(--ease); }
+.opt:hover { border-color: #000; transform: translateY(-2px); }
+.opt .k { width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 12.5px; font-weight: 800; color: var(--muted); flex: none; transition: .2s; }
+.opt.sel { border-color: var(--red); background: #FFF3F4; }
+.opt.sel .k { background: var(--red); border-color: var(--red); color: #fff; }
+.fld { display: grid; gap: 6px; margin-bottom: 14px; }
+.fld label { font-size: 13px; font-weight: 700; color: var(--muted); }
+.fld input, .fld textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 17px; background: #FAFAF9; outline: none; transition: border-color .2s, background .2s; resize: vertical; }
+.fld input:focus, .fld textarea:focus { border-color: #000; background: #fff; }
+.fld.err input, .fld.err textarea { border-color: var(--red); background: #FFF3F4; }
+.fld .e { font-size: 13px; color: var(--red); font-weight: 700; display: none; }
+.fld.err .e { display: block; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; align-items: start; }
+.app-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 28px 26px; border-top: 1px solid #F0F0F0; }
+.app-foot .back { background: none; border: 0; font-weight: 700; color: var(--muted); cursor: pointer; padding: 10px 4px; }
+.app-foot .back[hidden] { display: inline-block; visibility: hidden; }
+.app-foot .hint { font-size: 12.5px; color: #9A9A9A; }
+.app-foot .btn { font-size: 15.5px; padding: 7px 7px 7px 22px; }
+.app-foot .btn .ar { width: 38px; height: 38px; }
+.done { text-align: center; padding: 30px 10px; }
+.done .ok { width: 96px; height: 96px; border-radius: 50%; background: var(--red); margin: 0 auto 24px; display: grid; place-items: center; color: #fff; animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes pop { from { transform: scale(0); } }
+.done .ok path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .6s ease .35s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.done h3 { font-size: 34px; }
+.done p { color: var(--muted); max-width: 440px; margin: 10px auto 0; }
+.done .btn { margin-top: 26px; }
+
+/* rodapé */
+.foot { padding: 80px 0 40px; border-top: 1px solid var(--line-d); overflow: hidden; }
+.foot-big { font-weight: 900; font-stretch: 125%; font-size: clamp(64px, 15vw, 210px); letter-spacing: -.06em; line-height: .8; color: #111; margin: 0 0 40px; white-space: nowrap; }
+.foot-big em { font-style: normal; color: var(--red); }
+.foot-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--muted-d); font-size: 14px; }
+
+/* barra fixa no celular */
+.mbar { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 50; display: none; transform: translateY(150%); transition: transform .5s var(--ease); }
+.mbar.show { transform: none; }
+.mbar .btn { width: 100%; justify-content: space-between; }
+
+@media (max-width: 960px) {
+  .head, .chat-sec .wrap, .demo .wrap, .guar .wrap, .faq, .form-sec .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .qs, .models, .steps { grid-template-columns: 1fr 1fr; }
+  .stamp { margin: 0; width: 210px; height: 210px; }
+  .demo .phone-col { order: 2; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { width: calc(100% - 32px); }
+  .sec { padding: 80px 0; }
+  .hero { padding: 44px 0 64px; }
+  .hero .sub { margin-top: 18px; }
+  .vsl { margin-top: 30px; border-radius: 16px; }
+  .vsl-ph .play { width: 72px; height: 72px; }
+  .vsl-ph b { font-size: 18px; }
+  .btn-big { font-size: 16.5px; padding: 9px 9px 9px 22px; }
+  .btn-big .ar { width: 44px; height: 44px; }
+  .top .btn { display: none; }
+  .band-track span { font-size: 20px; }
+  .head { margin-bottom: 36px; }
+  .qs, .models, .steps, .nums, .honest { grid-template-columns: 1fr; }
+  .models { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 0 16px 10px; scrollbar-width: none; }
+  .model { flex: 0 0 84%; scroll-snap-align: center; }
+  .swipe { display: flex !important; }
+  .chats { grid-template-columns: 1fr; }
+  .chat { min-height: 0; }
+  .chat.bad .msgs { min-height: 280px; } .chat.good .msgs { min-height: 250px; }
+  .phone { width: 290px; height: 590px; }
+  .tap { top: 214px; left: 32px; }
+  .opts.two, .row2 { grid-template-columns: 1fr; }
+  .app { border-radius: 22px; min-height: 520px; }
+  .app-top, .app-body, .app-foot { padding-left: 20px; padding-right: 20px; }
+  .app-prog { margin-left: 20px; margin-right: 20px; }
+  .app-foot .hint { display: none; }
+  .form-sec { padding: 80px 0 110px; }
+  .mbar { display: block; }
+  .foot { padding-bottom: 110px; }
+}
+.swipe { display: none; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--muted); margin: -20px 0 16px; }
+.swipe svg { color: var(--red); animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+  .msg, .q .ans { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="chk" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 9.5c.3 2 1.8 3.8 3.9 4.6l1.2-1.1 1.9.9-.4 1.6c-3.7.2-7.3-3.1-7.4-6.9l1.6-.5.9 1.9z" fill="currentColor"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.4" fill="currentColor"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.6 12l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo"><img src="logo.svg" alt="">Art Code</a>
+    <a class="btn btn-red shine" href="#formulario" data-cta="topo">Quero ver o meu modelo<span class="ar"><svg width="14" height="14"><use href="#arr"/></svg></span></a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- ========== HERO + VSL ========== -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill"><i></i>Assista os 2 minutos antes de preencher</span>
+      <h1 class="disp"><span class="ln" style="--l:0"><span>Veja a página da sua</span></span><span class="ln" style="--l:1"><span>empresa pronta <em>antes</em></span></span><span class="ln" style="--l:2"><span>de pagar qualquer coisa.</span></span></h1>
+      <p class="sub">Para corretores, clínicas, hotéis, consórcio e empresas de alto valor. Você responde algumas perguntas, a gente monta um modelo com o nome da sua empresa e te mostra.</p>
+
+      <div class="vsl" id="vsl">
+        <video id="vsl-video" playsinline preload="metadata" controls></video>
+        <button class="vsl-ph" id="vsl-ph" type="button" aria-label="Assistir o vídeo">
+          <div>
+            <span class="play"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg></span>
+            <span class="ready"><b>Assista antes de preencher</b><small>Cerca de 2 minutos · com som</small></span>
+            <span class="soon"><b>O vídeo entra aqui</b><small>Coloque o arquivo vsl.mp4 nesta pasta</small></span>
+          </div>
+        </button>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-red btn-big shine" href="#formulario" data-cta="hero">Quero ver o modelo da minha empresa<span class="ar"><svg width="16" height="16"><use href="#arr"/></svg></span></a>
+        <small><b>15 perguntas</b> · cerca de 3 minutos · sem compromisso</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="band-track" id="band"></div></div>
+
+  <!-- ========== AS 3 PERGUNTAS ========== -->
+  <section class="sec paper">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv"><div class="kick">O problema</div><h2 class="disp">Antes de comprar, o seu cliente quer saber <em>três</em> coisas.</h2></div>
+        <p class="lede rv" style="--d:1">Se ele não descobre rápido, pergunta o preço e some. Ou compra com outro, que explicou melhor.</p>
+      </div>
+      <div class="qs" id="qs">
+        <div class="q rv" style="--d:0"><span class="n">01</span><span class="mark"><span class="x">?</span><svg class="c" width="20" height="20"><use href="#chk"/></svg></span><h3>Quem é você?</h3><p>Hoje a resposta está espalhada entre posts, stories e destaques.</p><div class="ans"><span>→</span> Seu rosto, sua história e seu registro, em uma tela.</div></div>
+        <div class="q rv" style="--d:1"><span class="n">02</span><span class="mark"><span class="x">?</span><svg class="c" width="20" height="20"><use href="#chk"/></svg></span><h3>O que você oferece?</h3><p>Ele não entende o serviço e não vê por que você vale o que cobra.</p><div class="ans"><span>→</span> Cada serviço explicado: para quem é e como funciona.</div></div>
+        <div class="q rv" style="--d:2"><span class="n">03</span><span class="mark"><span class="x">?</span><svg class="c" width="20" height="20"><use href="#chk"/></svg></span><h3>Como falo com você?</h3><p>Direct, link quebrado, número antigo. Cada passo a mais perde alguém.</p><div class="ans"><span>→</span> Um botão, com a mensagem do WhatsApp já escrita.</div></div>
+      </div>
+      <p class="qs-foot rv">A gente monta uma página que responde as três, <b>do link na bio até o seu WhatsApp</b>.</p>
+    </div>
+  </section>
+
+  <!-- ========== O "QUANTO CUSTA?" ========== -->
+  <section class="sec chat-sec on-dark">
+    <div class="wrap">
+      <div class="rv">
+        <div class="kick">Você conhece essa conversa</div>
+        <h2 class="disp">“Quanto custa?” Você respondeu. E a pessoa <em>sumiu.</em></h2>
+        <p class="big">Ela perguntou o preço porque <b>ninguém explicou o valor antes</b>. Uma página que explica o seu trabalho chega antes da pergunta.</p>
+      </div>
+      <div class="chats rv" style="--d:1">
+        <div class="chat bad">
+          <div class="chat-top"><span class="av">M</span><div>Marina<small>online</small></div><span class="tag">Sem página</span></div>
+          <div class="msgs" data-chat="bad">
+            <div class="msg in">Oi, vi seu Instagram 👋</div>
+            <div class="msg in">Quanto custa?</div>
+            <div class="msg out">Oi, Marina! Fica R$ ... 😊<small>✓✓ visto</small></div>
+            <div class="msg sys">Marina saiu da conversa</div>
+            <div class="msg end">Nenhuma resposta</div>
+          </div>
+        </div>
+        <div class="chat good">
+          <div class="chat-top"><span class="av">R</span><div>Rafael<small>online</small></div><span class="tag">Com página</span></div>
+          <div class="msgs" data-chat="good">
+            <div class="msg in">Oi! Vi a sua página e entendi como funciona.</div>
+            <div class="msg in">Quero marcar uma conversa. Tem horário amanhã?</div>
+            <div class="msg out">Tenho às 10h ou às 16h. Qual prefere?<small>✓✓ visto</small></div>
+            <div class="msg in">10h 👍</div>
+            <div class="msg win">Conversa marcada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== A PÁGINA ========== -->
+  <section class="sec white demo">
+    <div class="wrap">
+      <div class="phone-col rv">
+        <div class="phone" id="phone">
+          <span class="tap"></span>
+          <div class="screen">
+            <div class="ig">
+              <div class="ig-top"><span class="ig-av"><span>SE</span></span><div class="ig-num"><div><b>214</b>posts</div><div><b>3,8 mil</b>seguidores</div><div><b>512</b>seguindo</div></div></div>
+              <div class="ig-name">Sua Empresa</div>
+              <div class="ig-bio">O que você faz, em uma frase.<br>Atendimento com hora marcada.</div>
+              <span class="ig-link">🔗 suaempresa.com.br</span>
+              <div class="ig-btns"><span>Seguir</span><span>Mensagem</span></div>
+              <div class="ig-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="lp">
+              <div class="lp-hero"><span class="t">Sua Empresa</span><h4>O que você faz, explicado em uma tela.</h4><p>Para quem é, como funciona e por que escolher você.</p></div>
+              <div class="lp-row"><span class="ic">1</span><div><b>Quem atende</b><small>Rosto, história e registro</small></div></div>
+              <div class="lp-row"><span class="ic">2</span><div><b>Serviços explicados</b><small>Um a um, sem jargão</small></div></div>
+              <div class="lp-row"><span class="ic">3</span><div><b>Dúvidas respondidas</b><small>Antes do “quanto custa?”</small></div></div>
+              <div class="lp-cta shine"><span>Falar no WhatsApp<small>Mensagem já escrita</small></span><span class="w"><svg width="18" height="18"><use href="#wa"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="rv"><div class="kick">A solução</div><h2 class="disp">Um toque no link da bio. A página <em>se monta.</em></h2>
+        <p class="lede">É para quem já se interessou pelo seu Instagram e quer entender melhor antes de te chamar. O Instagram continua sendo onde as pessoas te conhecem.</p></div>
+        <ul class="demo-list">
+          <li class="rv" style="--d:1"><span class="i"><svg width="22" height="22"><use href="#i-user"/></svg></span><div><b>Quem é você</b><span>Seu rosto, sua história e o seu registro profissional.</span></div></li>
+          <li class="rv" style="--d:2"><span class="i"><svg width="22" height="22"><use href="#i-list"/></svg></span><div><b>O que você oferece</b><span>Cada serviço ou produto explicado, com as dúvidas que o cliente sempre faz.</span></div></li>
+          <li class="rv" style="--d:3"><span class="i"><svg width="22" height="22"><use href="#wa"/></svg></span><div><b>Como falar com você</b><span>Botão de WhatsApp com a mensagem pronta, em todas as telas.</span></div></li>
+          <li class="rv" style="--d:4"><span class="i"><svg width="22" height="22"><use href="#i-phone"/></svg></span><div><b>Feita para o celular</b><span>Porque é no celular que o seu cliente toca no link da bio.</span></div></li>
+          <li class="rv" style="--d:5"><span class="i"><svg width="22" height="22"><use href="#i-shield"/></svg></span><div><b>Dentro das regras da sua profissão</b><span>Clínicas e advogados têm regras de publicidade. O texto já nasce seguindo elas.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MODELOS POR RAMO ========== -->
+  <section class="sec paper">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv"><div class="kick">Cada ramo, uma página</div><h2 class="disp">Feita para o <em>seu</em> tipo de cliente.</h2></div>
+        <p class="lede rv" style="--d:1">O texto sai das suas respostas no formulário: o que o seu cliente mais pergunta, o seu diferencial e o motivo de você perder venda hoje.</p>
+      </div>
+      <div class="swipe"><svg width="16" height="16"><use href="#arr"/></svg>Deslize para ver</div>
+      <div class="models">
+        <div class="model mm-1 rv" style="--d:0"><div class="m-bar"><i></i><i></i><i></i><span>corretor.com.br</span></div><div class="m-view"><div class="m-scroll"><div class="mm-hero"><small>Corretor de imóveis</small><b>O imóvel certo, sem perder o seu tempo.</b><span>Simular financiamento</span></div><div class="mm-body"><div><i></i>Imóveis com tour em vídeo</div><div><i></i>Como funciona a compra</div><div><i></i>Quem vai te atender</div><div><i></i>Falar no WhatsApp</div></div></div></div><div class="m-cap"><b>Corretores e imobiliárias</b><span>Imóveis em destaque, simulação e atendimento.</span></div></div>
+        <div class="model mm-2 rv" style="--d:1"><div class="m-bar"><i></i><i></i><i></i><span>clinica.com.br</span></div><div class="m-view"><div class="m-scroll"><div class="mm-hero"><small>Clínica</small><b>Tratamento explicado antes da avaliação.</b><span>Agendar avaliação</span></div><div class="mm-body"><div><i></i>Tratamentos, um a um</div><div><i></i>Equipe com nome e registro</div><div><i></i>Como chegar</div><div><i></i>Agendar pelo WhatsApp</div></div></div></div><div class="m-cap"><b>Clínicas e consultórios</b><span>Dentro das regras de publicidade da área.</span></div></div>
+        <div class="model mm-3 rv" style="--d:2"><div class="m-bar"><i></i><i></i><i></i><span>pousada.com.br</span></div><div class="m-view"><div class="m-scroll"><div class="mm-hero"><small>Hotel e pousada</small><b>Reserva direto com você, sem intermediário.</b><span>Ver datas</span></div><div class="mm-body"><div><i></i>Quartos e estrutura</div><div><i></i>Como chegar</div><div><i></i>Dúvidas da reserva</div><div><i></i>Reservar pelo WhatsApp</div></div></div></div><div class="m-cap"><b>Hotelaria</b><span>Mais reservas diretas, menos comissão.</span></div></div>
+      </div>
+      <p class="models-note rv">Exemplos ilustrativos. Também montamos para consórcio, energia solar, móveis planejados, advocacia e outros negócios de alto valor.</p>
+    </div>
+  </section>
+
+  <!-- ========== COMO FUNCIONA ========== -->
+  <section class="sec on-dark">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv"><div class="kick">Como funciona</div><h2 class="disp">Você vê antes. <em>Depois</em> decide.</h2></div>
+        <p class="lede rv" style="--d:1">Nada de pagar para ver. O modelo vem primeiro, com o nome da sua empresa.</p>
+      </div>
+      <div class="steps">
+        <div class="step rv" style="--d:0"><div class="num">01</div><h3>Você responde as perguntas</h3><p>Sobre o seu negócio, o seu cliente e o que trava a venda hoje.</p><div class="bar"><i></i></div><div class="t">Cerca de 3 minutos</div></div>
+        <div class="step rv" style="--d:1"><div class="num">02</div><h3>A gente monta o seu modelo</h3><p>Com o nome da sua empresa e o texto feito a partir das suas respostas.</p><div class="bar"><i></i></div><div class="t">Você não paga nada</div></div>
+        <div class="step rv" style="--d:2"><div class="num">03</div><h3>Te mostramos numa conversa</h3><p>Passamos por cada parte e ligamos com o que você respondeu.</p><div class="bar"><i></i></div><div class="t">Cerca de 15 minutos</div></div>
+        <div class="step rv" style="--d:3"><div class="num">04</div><h3>Gostou? A gente publica</h3><p>Valor e forma de pagamento só depois de você ver o modelo.</p><div class="bar"><i></i></div><div class="t">Não gostou? Sem compromisso</div></div>
+      </div>
+      <div class="nums rv">
+        <div><b data-count="15">15</b><span>perguntas, uma por tela</span></div>
+        <div><b data-count="3">3</b><span>minutos para responder</span></div>
+        <div><b data-count="0" data-prefix="R$ ">R$ 0</b><span>para ver o seu modelo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GARANTIA ========== -->
+  <section class="sec guar">
+    <div class="wrap">
+      <div class="rv">
+        <h2 class="disp">Não gostou do modelo? <em>Apague o nosso número.</em></h2>
+        <p>Sem compromisso, sem insistência. Você só fala de valor depois de ver a página da sua empresa pronta.</p>
+      </div>
+      <div class="stamp rv" style="--d:1" aria-hidden="true">
+        <svg viewBox="0 0 260 260"><defs><path id="circ" d="M130 130 m-104 0 a104 104 0 1 1 208 0 a104 104 0 1 1 -208 0"/></defs><text><textPath href="#circ">VEJA ANTES · DECIDA DEPOIS · VEJA ANTES · DECIDA DEPOIS ·</textPath></text></svg>
+        <b>Sem<br>compromisso<span>modelo antes do valor</span></b>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HONESTIDADE ========== -->
+  <section class="sec white">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv"><div class="kick">Sem promessa vazia</div><h2 class="disp">O que a página faz. E o que ela <em>não</em> faz.</h2></div>
+        <p class="lede rv" style="--d:1">Desconfie de quem garante vendas. A página faz o seu cliente entender o seu trabalho antes de perguntar o preço.</p>
+      </div>
+      <div class="honest">
+        <div class="hcol dark rv"><h3>Faz</h3><ul>
+          <li><i>✓</i>Explica quem você é, o que oferece e como falar com você</li>
+          <li><i>✓</i>Responde as dúvidas antes do “quanto custa?”</li>
+          <li><i>✓</i>Leva quem vem do Instagram e dos anúncios direto ao seu WhatsApp</li>
+          <li><i>✓</i>Mostra o seu valor para quem compara você com outro</li>
+        </ul></div>
+        <div class="hcol rv" style="--d:1"><h3>Não promete</h3><ul>
+          <li><i>×</i>Número de vendas ou de clientes</li>
+          <li><i>×</i>Posição no Google</li>
+          <li><i>×</i>Resultado sem anúncio e sem resposta rápida no WhatsApp</li>
+          <li><i>×</i>Catálogo que muda toda semana. Esse é outro produto</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DÚVIDAS ========== -->
+  <section class="sec paper">
+    <div class="wrap faq">
+      <div class="rv"><div class="kick">Dúvidas</div><h2 class="disp">Antes de <em>responder.</em></h2></div>
+      <div id="faq">
+        <div class="fq open rv"><button type="button" aria-expanded="true">Quanto custa?<i>+</i></button><div class="a"><div><p>Fica na faixa de <span data-cfg="precoFaixa">R$ 2 mil</span> pela estrutura completa. O valor exato depende do que a sua empresa precisa, por isso a gente mostra o modelo primeiro e fala de valor depois.</p></div></div></div>
+        <div class="fq rv"><button type="button" aria-expanded="false">Já tenho Instagram. Preciso disso?<i>+</i></button><div class="a"><div><p>O Instagram continua sendo onde as pessoas te conhecem. A página é para quem já se interessou e quer entender melhor antes de te chamar.</p></div></div></div>
+        <div class="fq rv"><button type="button" aria-expanded="false">Tem como garantir que vou vender mais?<i>+</i></button><div class="a"><div><p>Não, e desconfie de quem garante. A página faz o seu cliente entender o seu trabalho antes de perguntar o preço. Vender depende também dos anúncios e de responder rápido.</p></div></div></div>
+        <div class="fq rv"><button type="button" aria-expanded="false">Tenho clínica ou escritório de advocacia. Pode?<i>+</i></button><div class="a"><div><p>Pode. O texto segue as regras de publicidade da sua profissão: sem preço, sem promessa de resultado e com o seu registro.</p></div></div></div>
+        <div class="fq rv"><button type="button" aria-expanded="false">O que eu vendo muda toda semana. Serve?<i>+</i></button><div class="a"><div><p>Depende. Se for um catálogo, como estoque de carros ou uma lista grande de imóveis, essa página não é o produto certo. Se for você que muda de oferta, mas o seu trabalho é o mesmo, conversamos sobre uma página focada em você.</p></div></div></div>
+        <div class="fq rv"><button type="button" aria-expanded="false">E se eu não gostar do modelo?<i>+</i></button><div class="a"><div><p>Você não paga nada e não tem compromisso. É só apagar o nosso número.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FORMULÁRIO ========== -->
+  <section class="form-sec on-dark" id="formulario">
+    <div class="wrap">
+      <div class="form-side rv">
+        <div class="kick">Seu modelo</div>
+        <h2 class="disp">Responda e receba o modelo da <em>sua</em> empresa.</h2>
+        <p class="lede">As suas respostas viram o texto da sua página. Quanto mais real, melhor fica o modelo.</p>
+        <ul>
+          <li><i><svg width="14" height="14"><use href="#chk"/></svg></i>Uma pergunta por tela, cerca de 3 minutos</li>
+          <li><i><svg width="14" height="14"><use href="#chk"/></svg></i>Você recebe o contato pelo WhatsApp</li>
+          <li><i><svg width="14" height="14"><use href="#chk"/></svg></i>Não gostou? Sem compromisso</li>
+        </ul>
+      </div>
+      <div class="app rv" style="--d:1" id="app" aria-live="polite">
+        <div class="app-top"><span id="app-grp">Contato</span><span><b id="app-n">1</b> de <span id="app-t">15</span></span></div>
+        <div class="app-prog"><i id="app-prog"></i></div>
+        <div class="app-body" id="app-body"></div>
+        <div class="app-foot" id="app-foot">
+          <button class="back" id="app-back" type="button">← Voltar</button>
+          <span class="hint">Enter para continuar</span>
+          <button class="btn btn-red shine" id="app-next" type="button">Continuar<span class="ar"><svg width="14" height="14"><use href="#arr"/></svg></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-big" aria-hidden="true">Art Code<em>.</em></p>
+    <div class="foot-row"><span>Art Code · Páginas que explicam o seu trabalho antes do “quanto custa?”</span><span>© <span id="year">2026</span></span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-red shine" href="#formulario" data-cta="barra">Quero ver o meu modelo<span class="ar"><svg width="14" height="14"><use href="#arr"/></svg></span></a></div>
+
+<script>
+/* ===================== EDITE AQUI ===================== */
+const CONFIG = {
+  whatsapp: "",            // seu WhatsApp com DDI e DDD, só números (ex.: 5585999998888). Vazio = esconde o botão do fim
+  planilhaUrl: "",         // URL do Apps Script da planilha (veja planilha-apps-script.gs). Vazio = respostas NÃO saem do navegador
+  pixelId: "",             // ID do Pixel do Facebook. Vazio = sem pixel
+  precoFaixa: "R$ 2 mil",  // usado no FAQ e na pergunta de investimento
+  video: "vsl.mp4"         // arquivo da VSL, na mesma pasta
+};
+/* ====================================================== */
+
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.getElementById("year").textContent = new Date().getFullYear();
+document.querySelectorAll("[data-cfg]").forEach(el => { el.textContent = CONFIG[el.dataset.cfg]; });
+
+/* ---------- origem do anúncio (utm) ---------- */
+const UTM = (() => {
+  const p = new URLSearchParams(location.search), keys = ["utm_source", "utm_campaign", "utm_content"];
+  let saved = {}; try { saved = JSON.parse(sessionStorage.getItem("ac_utm") || "{}"); } catch (_) {}
+  keys.forEach(k => { if (p.get(k)) saved[k] = p.get(k); });
+  try { sessionStorage.setItem("ac_utm", JSON.stringify(saved)); } catch (_) {}
+  return saved;
+})();
+
+/* ---------- pixel ---------- */
+if (CONFIG.pixelId) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq("init", CONFIG.pixelId); fbq("track", "PageView");
+}
+const track = (ev, data) => { if (window.fbq) fbq("track", ev, data || {}); };
+
+/* ---------- VSL ---------- */
+const vsl = document.getElementById("vsl"), vid = document.getElementById("vsl-video"), ph = document.getElementById("vsl-ph");
+vid.addEventListener("error", () => vsl.classList.add("no-video"), true);
+vid.src = CONFIG.video;
+vid.addEventListener("loadedmetadata", () => vsl.classList.remove("no-video"));
+ph.addEventListener("click", () => {
+  if (vsl.classList.contains("no-video")) return;
+  vsl.classList.add("playing"); vid.play().catch(() => {}); track("ViewContent", { content_name: "VSL" });
+});
+
+/* ---------- faixa de ramos ---------- */
+const ramos = ["Corretores", "Imobiliárias", "Clínicas", "Hotéis e pousadas", "Consórcio", "Energia solar", "Móveis planejados", "Advocacia", "Alto valor"];
+const half = ramos.map(r => `<span>${r}<i></i></span>`).join("");
+document.getElementById("band").innerHTML = half + half;
+
+/* ---------- entrada em sequência + gatilhos ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); io.unobserve(e.target);
+}), { threshold: .18, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+const onceVisible = (el, fn, th = .35) => {
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(); o.disconnect(); } }), { threshold: th });
+  o.observe(el);
+};
+/* as 3 perguntas viram respostas */
+const qs = [...document.querySelectorAll(".q")];
+onceVisible(document.getElementById("qs"), () => qs.forEach((q, i) => setTimeout(() => q.classList.add("ok"), REDUCE ? 0 : 900 + i * 700)));
+
+/* números contando */
+document.querySelectorAll("[data-count]").forEach(el => onceVisible(el, () => {
+  const to = +el.dataset.count, pre = el.dataset.prefix || "", from = 0;
+  if (REDUCE || to === 0) { el.textContent = pre + to; return; }
+  const t0 = performance.now(), dur = 1400;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + Math.round(from + (to - from) * e).toLocaleString("pt-BR"); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}, .6));
+
+/* conversas do WhatsApp em sequência, em loop */
+function playChat(box) {
+  const ms = [...box.children];
+  const run = () => {
+    ms.forEach(m => m.classList.remove("show"));
+    ms.forEach((m, i) => setTimeout(() => m.classList.add("show"), 500 + i * 1100));
+    setTimeout(run, 500 + ms.length * 1100 + 3500);
+  };
+  if (REDUCE) ms.forEach(m => m.classList.add("show")); else run();
+}
+document.querySelectorAll("[data-chat]").forEach(b => onceVisible(b, () => playChat(b)));
+
+/* celular: toque no link da bio e a página se monta */
+const phone = document.getElementById("phone");
+onceVisible(phone, () => {
+  if (REDUCE) { phone.classList.add("page"); return; }
+  const loop = () => {
+    phone.classList.remove("page", "tap-on");
+    setTimeout(() => phone.classList.add("tap-on"), 1800);
+    setTimeout(() => phone.classList.add("page"), 2500);
+    setTimeout(loop, 9500);
+  };
+  loop();
+});
+
+/* dúvidas */
+document.querySelectorAll(".fq button").forEach(b => b.addEventListener("click", () => {
+  const f = b.parentElement, open = !f.classList.contains("open");
+  document.querySelectorAll(".fq").forEach(x => { x.classList.remove("open"); x.querySelector("button").setAttribute("aria-expanded", "false"); });
+  if (open) { f.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
+}));
+
+/* barra fixa no celular: aparece depois do hero e some no formulário */
+const mbar = document.getElementById("mbar"), heroEl = document.querySelector(".hero"), formSec = document.getElementById("formulario");
+let pastHero = false, atForm = false;
+const syncBar = () => mbar.classList.toggle("show", pastHero && !atForm);
+new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; syncBar(); }).observe(heroEl);
+new IntersectionObserver(([e]) => { atForm = e.isIntersecting; syncBar(); }, { threshold: .05 }).observe(formSec);
+document.querySelectorAll("[data-cta]").forEach(a => a.addEventListener("click", () => track("InitiateCheckout", { content_name: "cta_" + a.dataset.cta })));
+
+/* ===================== FORMULÁRIO ===================== */
+/* pts = pontos da qualificação (0 a 16, invisíveis para o cliente) */
+const Q = [
+  { id: "contato", grp: "Contato", type: "contact", title: "Para começar, como a gente te encontra?", help: "É por aqui que o Yago vai te chamar." },
+  { id: "ramo", grp: "O negócio", type: "single", title: "Qual é o seu ramo?", other: "ramo_outro",
+    opts: ["Corretor de imóveis", "Imobiliária ou construtora", "Clínica ou consultório", "Advocacia", "Hotel ou pousada", "Consórcio ou crédito", "Energia solar", "Móveis planejados", "Outro"] },
+  { id: "o_que_vende", grp: "O negócio", type: "text", title: "O que você vende, e para quem?", help: "Ex.: implantes para adultos que perderam dentes; apartamentos de alto padrão para famílias.", ph: "Escreva do seu jeito", long: true },
+  { id: "origem", grp: "O negócio", type: "single", title: "De onde vem a maioria dos seus clientes hoje?",
+    opts: ["Indicação", "Instagram", "Anúncios pagos", "Google", "Portais ou marketplaces", "Passam na frente da loja"] },
+  { id: "perguntas_cliente", grp: "O negócio", type: "text", title: "O que o seu cliente mais pergunta antes de fechar?", help: "As dúvidas que você responde todo dia no WhatsApp.", ph: "Ex.: quanto tempo leva, se parcela, se dói…", long: true },
+  { id: "diferencial", grp: "O negócio", type: "text", title: "Por que o cliente deveria escolher você e não o concorrente?", help: "O que você faz que os outros não fazem.", ph: "Seu diferencial", long: true },
+  { id: "perde_cliente", grp: "O negócio", type: "single", title: "Quando você perde um cliente, normalmente é porque ele…",
+    opts: ["Pergunta o preço e some", "Diz que vai pensar e não volta", "Fecha com alguém mais barato", "Demora para ser respondido", "Não entende o que eu faço"] },
+  { id: "tem_site", grp: "O negócio", type: "single", title: "Você já tem site ou página?",
+    opts: ["Não tenho", "Só um link com botões (Linktree e parecidos)", "Tenho, mas está desatualizado", "Tenho e funciona bem"] },
+  { id: "ticket", grp: "Seu cliente", type: "single", title: "Quanto vale, em média, um cliente fechado para você?",
+    opts: [["Até R$ 500", 0], ["De R$ 500 a R$ 2 mil", 1], ["De R$ 2 mil a R$ 10 mil", 2], ["Mais de R$ 10 mil", 3]] },
+  { id: "frequencia", grp: "Seu cliente", type: "single", title: "Com que frequência muda o que você vende ou apresenta?",
+    opts: [["Quase nunca", 2], ["Algumas vezes por ano", 2], ["Todo mês", 1], ["Muda toda semana", 0]] },
+  { id: "anuncia", grp: "Seu cliente", type: "single", title: "Você faz anúncios pagos hoje?",
+    opts: [["Sim, todo mês", 3], ["Já fiz, mas parei", 2], ["Nunca fiz, mas quero", 1], ["Não pretendo", 0]] },
+  { id: "prazo", grp: "Momento", type: "single", title: "Quando você quer ter a página no ar?",
+    opts: [["O quanto antes", 3], ["Nos próximos 30 dias", 2], ["Em 2 ou 3 meses", 1], ["Estou só pesquisando", 0]] },
+  { id: "investimento", grp: "Momento", type: "single", title: () => `A estrutura completa fica na faixa de ${CONFIG.precoFaixa}. Isso cabe para você hoje?`, help: "O valor exato só depois de você ver o modelo.",
+    opts: [["Cabe", 3], ["Cabe se for parcelado", 2], ["Preciso entender melhor", 1], ["Não cabe neste momento", 0]] },
+  { id: "decisor", grp: "Momento", type: "single", title: "Quem decide essa contratação?",
+    opts: [["Eu decido", 2], ["Decido junto com sócio ou família", 1], ["Outra pessoa decide", 0]] },
+  { id: "interesses", grp: "Para depois", type: "multi", title: "Depois da página no ar, você teria interesse em…", help: "Pode marcar mais de um. Não muda o modelo, é só para depois.",
+    opts: ["Anúncios no Instagram e Facebook", "Visual e identidade da marca", "Vídeos para o Instagram", "Atendimento automático no WhatsApp", "Nenhum por agora"] }
+];
+const A = {};
+let cur = 0, dir = 1;
+const body = document.getElementById("app-body"), nextB = document.getElementById("app-next"), backB = document.getElementById("app-back");
+const optVal = o => Array.isArray(o) ? o[0] : o;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const L = i => String.fromCharCode(65 + i);
+const onlyDigits = s => (s || "").replace(/\D/g, "");
+function maskPhone(v) {
+  const d = onlyDigits(v).slice(0, 11);
+  if (d.length <= 2) return d ? "(" + d : "";
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+}
+
+function render() {
+  const q = Q[cur];
+  document.getElementById("app-n").textContent = cur + 1;
+  document.getElementById("app-t").textContent = Q.length;
+  document.getElementById("app-grp").textContent = q.grp;
+  document.getElementById("app-prog").style.width = (cur / Q.length * 100) + "%";
+  backB.hidden = cur === 0;
+  const title = typeof q.title === "function" ? q.title() : q.title;
+  let h = `<div class="scr${dir < 0 ? " back" : ""}"><div class="grp">${esc(q.grp)}</div><h3>${esc(title)}</h3>${q.help ? `<p class="help">${esc(q.help)}</p>` : `<p class="help"></p>`}`;
+  if (q.type === "contact") {
+    const v = A.contato || {};
+    const f = (id, label, ph, extra = "") => `<div class="fld" data-f="${id}"><label for="f-${id}">${label}</label><input id="f-${id}" ${extra} placeholder="${ph}" value="${esc(v[id] || "")}"><span class="e"></span></div>`;
+    h += f("nome", "Seu nome", "Como você quer ser chamado", 'autocomplete="name"');
+    h += `<div class="row2">${f("whatsapp", "WhatsApp com DDD", "(00) 00000-0000", 'inputmode="tel" autocomplete="tel"')}${f("empresa", "Nome da empresa", "Como aparece para o cliente", 'autocomplete="organization"')}</div>`;
+    h += `<div class="row2">${f("instagram", "Instagram da empresa", "@suaempresa ou “não tenho”", 'autocapitalize="off"')}${f("cidade", "Cidade", "Cidade e estado", 'autocomplete="address-level2"')}</div>`;
+  } else if (q.type === "text") {
+    h += `<div class="fld" data-f="${q.id}"><textarea id="f-${q.id}" rows="${q.long ? 4 : 2}" placeholder="${esc(q.ph || "")}">${esc(A[q.id] || "")}</textarea><span class="e"></span></div>`;
+  } else {
+    const sel = q.type === "multi" ? (A[q.id] || []) : [A[q.id]];
+    h += `<div class="opts${q.opts.length > 6 ? " two" : ""}">` + q.opts.map((o, i) => `<button type="button" class="opt${sel.includes(optVal(o)) ? " sel" : ""}" data-v="${esc(optVal(o))}"><span class="k">${L(i)}</span>${esc(optVal(o))}</button>`).join("") + `</div>`;
+    if (q.other) h += `<div class="fld" data-f="${q.other}" style="margin-top:12px;${A[q.id] === "Outro" ? "" : "display:none"}"><input id="f-${q.other}" placeholder="Qual?" value="${esc(A[q.other] || "")}"><span class="e"></span></div>`;
+  }
+  body.innerHTML = h + `</div>`;
+  nextB.firstChild.textContent = cur === Q.length - 1 ? "Enviar respostas" : "Continuar";
+  nextB.style.display = q.type === "single" && !q.other ? "none" : "";
+  if (q.type === "single" && A[q.id]) nextB.style.display = "";
+
+  body.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    const v = b.dataset.v;
+    if (q.type === "multi") {
+      let s = A[q.id] || [];
+      if (v === "Nenhum por agora") s = s.includes(v) ? [] : [v];
+      else { s = s.filter(x => x !== "Nenhum por agora"); s = s.includes(v) ? s.filter(x => x !== v) : s.concat(v); }
+      A[q.id] = s;
+      body.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", s.includes(x.dataset.v)));
+      return;
+    }
+    A[q.id] = v;
+    body.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b));
+    if (q.other) {
+      const of = body.querySelector(`[data-f="${q.other}"]`);
+      of.style.display = v === "Outro" ? "" : "none";
+      nextB.style.display = "";
+      if (v === "Outro") { of.querySelector("input").focus(); return; }
+    }
+    setTimeout(advance, REDUCE ? 0 : 260);
+  }));
+  const wa = body.querySelector("#f-whatsapp");
+  if (wa) wa.addEventListener("input", () => { wa.value = maskPhone(wa.value); });
+  const first = body.querySelector("input, textarea");
+  if (first && !matchMedia("(hover: none)").matches && started) first.focus({ preventScroll: true });
+}
+
+function setErr(name, msg) { const f = body.querySelector(`[data-f="${name}"]`); if (!f) return; f.classList.toggle("err", !!msg); f.querySelector(".e").textContent = msg || ""; }
+function collect() {
+  const q = Q[cur];
+  if (q.type === "contact") {
+    const v = {}; ["nome", "whatsapp", "empresa", "instagram", "cidade"].forEach(k => { v[k] = body.querySelector("#f-" + k).value.trim(); });
+    A.contato = v;
+    let ok = true;
+    const need = { nome: "Escreva o seu nome", empresa: "Escreva o nome da empresa", instagram: "Escreva o @ ou “não tenho”", cidade: "Escreva a cidade" };
+    Object.keys(need).forEach(k => { const bad = v[k].length < 2; setErr(k, bad ? need[k] : ""); if (bad) ok = false; });
+    const d = onlyDigits(v.whatsapp); const badW = d.length < 10 || d.length > 11; setErr("whatsapp", badW ? "Confira o número com DDD" : ""); if (badW) ok = false;
+    return ok;
+  }
+  if (q.type === "text") {
+    const t = body.querySelector("textarea").value.trim(); A[q.id] = t;
+    const bad = t.length < 3; setErr(q.id, bad ? "Escreva pelo menos uma frase curta" : ""); return !bad;
+  }
+  if (q.type === "multi") { if (!(A[q.id] || []).length) { shake(); return false; } return true; }
+  if (!A[q.id]) { shake(); return false; }
+  if (q.other && A[q.id] === "Outro") { const t = body.querySelector("#f-" + q.other).value.trim(); A[q.other] = t; if (t.length < 2) { setErr(q.other, "Escreva o seu ramo"); return false; } }
+  else if (q.other) A[q.other] = "";
+  return true;
+}
+function shake() { const o = body.querySelector(".opts"); if (!o || REDUCE) return; o.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }], { duration: 300 }); }
+let started = false;
+function advance() {
+  if (!collect()) return;
+  if (cur === 0 && !started) { started = true; }
+  if (cur === 0) track("Contact");
+  if (cur === Q.length - 1) return finish();
+  cur++; dir = 1; render(); scrollApp();
+}
+function scrollApp() { const r = document.getElementById("app").getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .4) scrollTo({ top: scrollY + r.top - 80, behavior: REDUCE ? "auto" : "smooth" }); }
+nextB.addEventListener("click", () => { started = true; advance(); });
+backB.addEventListener("click", () => { if (cur > 0) { if (Q[cur].type === "text") A[Q[cur].id] = body.querySelector("textarea").value.trim(); cur--; dir = -1; render(); } });
+body.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (e.target.tagName === "TEXTAREA" && e.shiftKey) return;
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") { e.preventDefault(); started = true; advance(); }
+});
+body.addEventListener("focusin", () => { started = true; });
+
+/* pontos, temperatura e alerta (o cliente não vê) */
+function score() {
+  let p = 0;
+  Q.forEach(q => { if (q.type !== "single") return; const o = q.opts.find(o => Array.isArray(o) && o[0] === A[q.id]); if (o) p += o[1]; });
+  let t = p >= 11 ? "QUENTE" : p >= 6 ? "MORNO" : "FRIO";
+  if ((A.prazo === "Estou só pesquisando" || A.investimento === "Não cabe neste momento") && t === "QUENTE") t = "MORNO";
+  const alerta = A.frequencia === "Muda toda semana" ? "MUDA TODA SEMANA: entender antes de marcar" : "";
+  return { p, t, alerta };
+}
+function pad(n) { return String(n).padStart(2, "0"); }
+function finish() {
+  const s = score(), c = A.contato, d = new Date();
+  const row = {
+    enviado_em: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
+    nome: c.nome, whatsapp: c.whatsapp, empresa: c.empresa, instagram: c.instagram, cidade: c.cidade,
+    ramo: A.ramo, ramo_outro: A.ramo_outro || "", o_que_vende: A.o_que_vende, ticket: A.ticket, origem: A.origem,
+    perguntas_cliente: A.perguntas_cliente, diferencial: A.diferencial, perde_cliente: A.perde_cliente, tem_site: A.tem_site,
+    frequencia: A.frequencia, anuncia: A.anuncia, prazo: A.prazo, investimento: A.investimento, decisor: A.decisor,
+    interesses: (A.interesses || []).join("; "), pontos: s.p, temperatura: s.t, alerta: s.alerta,
+    utm_source: UTM.utm_source || "", utm_campaign: UTM.utm_campaign || "", utm_content: UTM.utm_content || ""
+  };
+  try { const all = JSON.parse(localStorage.getItem("ac_leads") || "[]"); all.push(row); localStorage.setItem("ac_leads", JSON.stringify(all)); } catch (_) {}
+  if (CONFIG.planilhaUrl) {
+    fetch(CONFIG.planilhaUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) }).catch(() => {});
+  }
+  track("Lead", { content_name: s.t });
+  document.getElementById("app-prog").style.width = "100%";
+  document.getElementById("app-n").textContent = Q.length;
+  document.getElementById("app-grp").textContent = "Pronto";
+  document.getElementById("app-foot").style.display = "none";
+  const first = esc(c.nome.split(" ")[0]);
+  const msg = encodeURIComponent(`Oi, Yago! Sou ${c.nome}, da ${c.empresa}. Acabei de responder o formulário da Art Code.`);
+  body.innerHTML = `<div class="scr done"><div class="ok"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 class="disp">Recebido, ${first}.</h3>
+    <p>Vou olhar as suas respostas e o Instagram da ${esc(c.empresa)} e te chamo no WhatsApp ${esc(c.whatsapp)} para mostrar o modelo.</p>
+    ${CONFIG.whatsapp ? `<a class="btn btn-red shine" href="https://wa.me/${onlyDigits(CONFIG.whatsapp)}?text=${msg}" target="_blank" rel="noopener">Se preferir, me chame agora<span class="ar"><svg width="16" height="16"><use href="#wa"/></svg></span></a>` : ""}</div>`;
+}
+render();
+</script>
+</body>
+</html>

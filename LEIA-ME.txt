@@ -1,0 +1,19 @@
+SITE DO FUNIL ART CODE
+
+index.html ................... a página (VSL, texto de vendas e formulário). Dois cliques abre no navegador.
+logo.svg ..................... logo e ícone da aba
+og.jpg ....................... imagem que aparece quando o link é compartilhado
+planilha-apps-script.gs ...... código para ligar o formulário à planilha (passo a passo dentro do arquivo)
+
+ANTES DE IR PARA O AR (no topo do <script> do index.html, bloco "EDITE AQUI"):
+- video: coloque o vsl.mp4 na raiz do repositório, ao lado do index.html. Sem ele, o player mostra "O vídeo entra aqui".
+- whatsapp: seu número com DDI e DDD, só números. Vazio = o botão "me chame agora" do fim não aparece.
+- planilhaUrl: URL do Apps Script. ENQUANTO ESTIVER VAZIO, AS RESPOSTAS NÃO CHEGAM PARA VOCÊ.
+- pixelId: ID do Pixel do Facebook. Dispara PageView, ViewContent (play na VSL), InitiateCheckout (cliques nos botões), Contact (1ª tela) e Lead (envio).
+- precoFaixa: "R$ 2 mil" no FAQ e na pergunta de investimento.
+
+PONTOS (o cliente não vê): ticket 0-3, frequência 0-2, anúncios 0-3, prazo 0-3, investimento 0-3, decisor 0-2. Total 0 a 16.
+QUENTE 11-16, MORNO 6-10, FRIO 0-5. "Estou só pesquisando" ou "Não cabe neste momento" = no máximo MORNO.
+"Muda toda semana" preenche a coluna alerta.
+
+Links dos anúncios: termine com ?utm_source=facebook&utm_campaign=NOME&utm_content=criativo1 (troque por criativo de cada vídeo).
