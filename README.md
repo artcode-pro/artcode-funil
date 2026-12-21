@@ -1,9 +1,11 @@
 # Art Code · Funil
 
-Página do funil da Art Code: VSL no topo, texto de vendas e formulário de 15 perguntas (uma por tela) que calcula pontos, temperatura e alerta do lead.
+Três páginas: anúncio → VSL → TSL → formulário.
 
-- `index.html`: a página. Configuração no bloco `EDITE AQUI`, no topo do `<script>`.
+- `index.html`: VSL. O botão para a TSL aparece quando faltam 30s para o vídeo acabar (só conta o tempo assistido; pular para a frente não libera).
+- `tsl.html`: texto de vendas, com botões para o formulário.
+- `formulario.html`: 15 perguntas, uma por tela, com pontos, temperatura e alerta do lead.
+- `assets/config.js`: **o único arquivo para editar** (WhatsApp, planilha, Pixel, preço, vídeo, segundos para liberar).
+- `midia/vsl.mp4`: o vídeo. `midia/vsl-capa.jpg`: a capa.
 - `planilha-apps-script.gs`: liga o formulário a uma planilha do Google (passo a passo no arquivo).
-- `LEIA-ME.txt`: o que falta antes de ir para o ar e a tabela de pontos.
-
-Falta subir o `vsl.mp4` na raiz.
+- `LEIA-ME.txt`: o que falta antes de anunciar e a tabela de pontos.

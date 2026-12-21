@@ -1,15 +1,20 @@
 SITE DO FUNIL ART CODE
 
-index.html ................... a página (VSL, texto de vendas e formulário). Dois cliques abre no navegador.
+index.html ................... página 1, a VSL. O botão para a TSL libera faltando 30s para o vídeo acabar.
+tsl.html ..................... página 2, o texto de vendas
+formulario.html .............. página 3, o formulário de 15 perguntas
+assets/config.js ............. ÚNICO ARQUIVO PARA EDITAR (veja abaixo)
+midia/vsl.mp4 ................ o vídeo (versão comprimida, 10 MB). Para trocar, substitua o arquivo com o mesmo nome.
+midia/vsl-capa.jpg ........... capa do vídeo antes de carregar
 logo.svg ..................... logo e ícone da aba
 og.jpg ....................... imagem que aparece quando o link é compartilhado
 planilha-apps-script.gs ...... código para ligar o formulário à planilha (passo a passo dentro do arquivo)
 
-ANTES DE IR PARA O AR (no topo do <script> do index.html, bloco "EDITE AQUI"):
-- video: coloque o vsl.mp4 na raiz do repositório, ao lado do index.html. Sem ele, o player mostra "O vídeo entra aqui".
+ANTES DE ANUNCIAR (tudo em assets/config.js):
+- liberarFaltando: segundos antes do fim em que o botão aparece. Hoje 30.
 - whatsapp: seu número com DDI e DDD, só números. Vazio = o botão "me chame agora" do fim não aparece.
 - planilhaUrl: URL do Apps Script. ENQUANTO ESTIVER VAZIO, AS RESPOSTAS NÃO CHEGAM PARA VOCÊ.
-- pixelId: ID do Pixel do Facebook. Dispara PageView, ViewContent (play na VSL), InitiateCheckout (cliques nos botões), Contact (1ª tela) e Lead (envio).
+- pixelId: ID do Pixel do Facebook. Dispara PageView, ViewContent (VSL com som), VSLLiberado (botão liberou), InitiateCheckout (cliques nos botões), Contact (1ª tela) e Lead (envio).
 - precoFaixa: "R$ 2 mil" no FAQ e na pergunta de investimento.
 
 PONTOS (o cliente não vê): ticket 0-3, frequência 0-2, anúncios 0-3, prazo 0-3, investimento 0-3, decisor 0-2. Total 0 a 16.
