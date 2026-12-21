@@ -31,21 +31,39 @@
   v.addEventListener("seeked", () => { seeking = false; last = v.currentTime; });
   v.addEventListener("play", () => pl.classList.remove("paused"));
   v.addEventListener("pause", () => pl.classList.add("paused"));
-  v.addEventListener("ended", () => { pl.classList.add("paused"); unlock(true); });
+  v.addEventListener("ended", () => { pl.classList.add("paused"); upd(); });
   v.addEventListener("error", () => { pl.classList.add("err"); unlock(false); note.textContent = ""; }, true);
   v.muted = true;
   v.src = CONFIG.video;
   const p = v.play();
   if (p) p.then(() => pl.classList.add("preview")).catch(() => pl.classList.add("paused", "preview"));
+  function comSom() {
+    pl.classList.remove("preview");
+    v.currentTime = 0; last = 0; watched = 0; v.muted = false; v.play().catch(() => {});
+    if (!started) { started = true; track("ViewContent", { content_name: "VSL" }); }
+  }
+  /* Tela cheia: no computador e no Android abre o player inteiro (com a barra); no iPhone usa a tela cheia do próprio vídeo. */
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function telaCheia() {
+    if (pl.classList.contains("preview")) comSom();
+    else if (v.paused) v.play().catch(() => {});
+    if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    const req = pl.requestFullscreen || pl.webkitRequestFullscreen;
+    if (req) { const r = req.call(pl); if (r && r.catch) r.catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen()); }
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  }
+  const fsSync = () => pl.classList.toggle("fs", fsEl() === pl);
+  document.addEventListener("fullscreenchange", fsSync);
+  document.addEventListener("webkitfullscreenchange", fsSync);
+  $("fs").addEventListener("click", e => { e.stopPropagation(); telaCheia(); });
+  $("fs").addEventListener("keydown", e => e.stopPropagation());
   pl.addEventListener("click", () => {
     if (pl.classList.contains("err")) return;
-    if (pl.classList.contains("preview")) {
-      pl.classList.remove("preview");
-      v.currentTime = 0; last = 0; watched = 0; v.muted = false; v.play().catch(() => {});
-      if (!started) { started = true; track("ViewContent", { content_name: "VSL" }); }
-      return;
-    }
+    if (pl.classList.contains("preview")) { comSom(); return; }
     if (v.paused) v.play().catch(() => {}); else v.pause();
   });
-  pl.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); pl.click(); } });
+  pl.addEventListener("keydown", e => {
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); pl.click(); }
+    else if (e.key === "f" || e.key === "F") telaCheia();
+  });
 })();
