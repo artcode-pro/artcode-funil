@@ -804,8 +804,10 @@ const optVal = o => Array.isArray(o) ? o[0] : o;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const L = i => String.fromCharCode(65 + i);
 const onlyDigits = s => (s || "").replace(/\D/g, "");
+/* tira o +55 se a pessoa digitou o código do país (até 13 dígitos) */
+const normPhone = v => { let d = onlyDigits(v).slice(0, 13); if (d.length > 11 && d.startsWith("55")) d = d.slice(2); return d.slice(0, 11); };
 function maskPhone(v) {
-  const d = onlyDigits(v).slice(0, 11);
+  const d = normPhone(v);
   if (d.length <= 2) return d ? "(" + d : "";
   if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
   if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
@@ -874,7 +876,8 @@ function collect() {
     let ok = true;
     const need = { nome: "Escreva o seu nome", empresa: "Escreva o nome da empresa", instagram: "Escreva o @ ou “não tenho”", cidade: "Escreva a cidade" };
     Object.keys(need).forEach(k => { const bad = v[k].length < 2; setErr(k, bad ? need[k] : ""); if (bad) ok = false; });
-    const d = onlyDigits(v.whatsapp); const badW = d.length < 10 || d.length > 11; setErr("whatsapp", badW ? "Confira o número com DDD" : ""); if (badW) ok = false;
+    if (v.nome.length >= 2 && /[\d@]|\.[a-z]{2,3}\b/i.test(v.nome)) { setErr("nome", "Escreva só o seu nome, sem números ou site"); ok = false; }
+    const d = normPhone(v.whatsapp); v.whatsapp = maskPhone(d); const badW = d.length < 10 || d.length > 11; setErr("whatsapp", badW ? "Confira o número com DDD" : ""); if (badW) ok = false;
     return ok;
   }
   if (q.type === "text") {
