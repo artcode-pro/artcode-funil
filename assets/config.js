@@ -1,6 +1,6 @@
 /* ===================== EDITE AQUI (vale para as 3 páginas) ===================== */
 const CONFIG = {
-  whatsapp: "",            // seu WhatsApp com DDI e DDD, só números (ex.: 5585999998888). Vazio = esconde o botão do fim do formulário
+  whatsapp: "5585992739084",          // seu WhatsApp com DDI e DDD, só números (ex.: 5585999998888). Vazio = esconde o botão do fim do formulário
   planilhaUrl: "",         // URL do Apps Script da planilha (veja planilha-apps-script.gs). Vazio = respostas NÃO saem do navegador
   pixelId: "",             // ID do Pixel do Facebook. Vazio = sem pixel
   precoFaixa: "R$ 2 mil",  // usado no FAQ e na pergunta de investimento
