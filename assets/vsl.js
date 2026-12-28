@@ -2,7 +2,7 @@
    Conta os segundos realmente assistidos: pular o vídeo para a frente não libera. */
 (() => {
   const v = $("vid"), pl = $("player"), gate = $("gate"), left = $("gate-left"), fg = $("gate-fg"), note = $("gate-note");
-  const KEY = "ac_vsl_ok", C = 150.8;
+  const KEY = "ac_vsl_ok2", C = 150.8;
   let watched = 0, last = 0, seeking = false, unlocked = false, dur = 0, started = false;
   const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
   function unlock(save) {

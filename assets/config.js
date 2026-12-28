@@ -4,7 +4,7 @@ const CONFIG = {
   planilhaUrl: "",         // URL do Apps Script da planilha (veja planilha-apps-script.gs). Vazio = respostas NÃO saem do navegador
   pixelId: "",             // ID do Pixel do Facebook. Vazio = sem pixel
   precoFaixa: "R$ 2 mil",  // usado no FAQ e na pergunta de investimento
-  video: "midia/vsl.mp4",  // arquivo da VSL
+  video: "midia/vsl.mp4?v=2",  // arquivo da VSL
   liberarFaltando: 30      // o botão da VSL aparece quando faltam estes segundos para o vídeo acabar
 };
 /* =============================================================================== */

@@ -4,7 +4,7 @@ index.html ................... página 1, a VSL. O botão para a TSL libera falt
 tsl.html ..................... página 2, o texto de vendas
 formulario.html .............. página 3, o formulário de 15 perguntas
 assets/config.js ............. ÚNICO ARQUIVO PARA EDITAR (veja abaixo)
-midia/vsl.mp4 ................ o vídeo (versão comprimida, 10 MB). Para trocar, substitua o arquivo com o mesmo nome.
+midia/vsl.mp4 ................ o vídeo (versão comprimida, 16 MB). Para trocar, substitua o arquivo com o mesmo nome.
 midia/vsl-capa.jpg ........... capa do vídeo antes de carregar
 logo.svg ..................... logo e ícone da aba
 og.jpg ....................... imagem que aparece quando o link é compartilhado
