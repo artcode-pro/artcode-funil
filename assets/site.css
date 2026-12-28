@@ -199,6 +199,7 @@ a { color: inherit; }
 .m-cap { padding: 18px 20px 20px; border-top: 1px solid var(--line); }
 .m-cap b { display: block; font-size: 18px; }
 .m-cap span { color: var(--muted); font-size: 14.5px; }
+.n-dentista .models .mm-2 { order: -1; }
 .models-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
 
 /* como funciona */
@@ -423,6 +424,7 @@ a { color: inherit; }
 
 @media (max-width: 900px) {
   .vsl-hero { padding: 26px 0 50px; }
+  .vsl-hero h1.disp { font-size: clamp(26px, 8vw, 44px); }
   .vsl-hero .wrap { grid-template-columns: 1fr; grid-template-areas: "copy" "player" "checks"; text-align: center; }
   .vsl-copy h1 { font-size: clamp(28px, 7.4vw, 44px); margin: 16px auto 0; }
   .vsl-copy .sub { display: none; }

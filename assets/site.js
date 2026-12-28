@@ -6,13 +6,19 @@ document.querySelectorAll("[data-cfg]").forEach(el => { el.textContent = CONFIG[
 
 /* origem do anúncio: guarda e leva junto para a página seguinte */
 const UTM = (() => {
-  const p = new URLSearchParams(location.search), keys = ["utm_source", "utm_campaign", "utm_content"];
+  const p = new URLSearchParams(location.search), keys = ["utm_source", "utm_campaign", "utm_content", "nicho"];
   let saved = {}; try { saved = JSON.parse(sessionStorage.getItem("ac_utm") || localStorage.getItem("ac_utm") || "{}"); } catch (_) {}
   keys.forEach(k => { if (p.get(k)) saved[k] = p.get(k); });
   try { sessionStorage.setItem("ac_utm", JSON.stringify(saved)); localStorage.setItem("ac_utm", JSON.stringify(saved)); } catch (_) {}
   return saved;
 })();
 const qsUTM = (() => { const p = new URLSearchParams(); Object.entries(UTM).forEach(([k, v]) => p.set(k, v)); const s = p.toString(); return s ? "?" + s : ""; })();
+/* versão por nicho (?nicho=dentista): troca os textos marcados com data-n-<nicho> */
+const NICHO = /^[a-z]{3,20}$/.test(UTM.nicho || "") ? UTM.nicho : "";
+if (NICHO) {
+  document.documentElement.classList.add("n-" + NICHO);
+  document.querySelectorAll(`[data-n-${NICHO}]`).forEach(el => { el.innerHTML = el.getAttribute(`data-n-${NICHO}`); });
+}
 document.querySelectorAll("a[data-keep]").forEach(a => { const [path, hash] = a.getAttribute("href").split("#"); a.href = path + qsUTM + (hash ? "#" + hash : ""); });
 
 /* pixel */
@@ -26,7 +32,7 @@ document.querySelectorAll("[data-cta]").forEach(a => a.addEventListener("click",
 
 /* faixa de ramos */
 if ($("band")) {
-  const ramos = ["Corretores", "Imobiliárias", "Clínicas", "Hotéis e pousadas", "Consórcio", "Energia solar", "Móveis planejados", "Advocacia", "Alto valor"];
+  const ramos = NICHO === "dentista" ? ["Clínicas odontológicas", "Implantes", "Ortodontia", "Estética dental", "Harmonização", "Consultórios", "Alto valor"] : ["Corretores", "Imobiliárias", "Clínicas", "Hotéis e pousadas", "Consórcio", "Energia solar", "Móveis planejados", "Advocacia", "Alto valor"];
   const half = ramos.map(r => `<span>${r}<i></i></span>`).join("");
   $("band").innerHTML = half + half;
 }
