@@ -4,6 +4,7 @@
   const v = $("vid"), pl = $("player"), gate = $("gate"), left = $("gate-left"), fg = $("gate-fg"), note = $("gate-note");
   const KEY = "ac_vsl_ok2", C = 150.8;
   let watched = 0, last = 0, seeking = false, unlocked = false, dur = 0, started = false;
+  const marcos = [10, 30, 60]; // segundos assistidos com som que viram evento no pixel: VSL10s, VSL30s, VSL60s
   const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
   function unlock(save) {
     if (unlocked) return;
@@ -26,6 +27,7 @@
     const t = v.currentTime, dt = t - last;
     if (!seeking && !v.paused && dt > 0 && dt < 1.5) watched += dt;
     last = t; upd();
+    while (started && marcos.length && watched >= marcos[0]) trackCustom("VSL" + marcos.shift() + "s");
   });
   v.addEventListener("seeking", () => { seeking = true; });
   v.addEventListener("seeked", () => { seeking = false; last = v.currentTime; });

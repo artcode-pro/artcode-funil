@@ -60,6 +60,7 @@ function render() {
     h += f("nome", "Seu nome", "Como você quer ser chamado", 'autocomplete="name"');
     h += `<div class="row2">${f("whatsapp", "WhatsApp com DDD", "(00) 00000-0000", 'inputmode="tel" autocomplete="tel"')}${f("empresa", "Nome da empresa", "Como aparece para o cliente", 'autocomplete="organization"')}</div>`;
     h += `<div class="row2">${f("instagram", "Instagram da empresa", "@suaempresa ou “não tenho”", 'autocapitalize="off"')}${f("cidade", "Cidade", "Cidade e estado", 'autocomplete="address-level2"')}</div>`;
+    h += `<p class="consent">Ao continuar, você aceita que a Art Code fale com você pelo WhatsApp sobre o seu modelo.</p>`;
   } else if (q.type === "text") {
     h += `<div class="fld" data-f="${q.id}"><textarea id="f-${q.id}" rows="${q.long ? 4 : 2}" placeholder="${esc(q.ph || "")}">${esc(A[q.id] || "")}</textarea><span class="e"></span></div>`;
   } else {
@@ -126,7 +127,7 @@ let started = false;
 function advance() {
   if (!collect()) return;
   if (cur === 0 && !started) { started = true; }
-  if (cur === 0) track("Contact");
+  if (cur === 0) { track("Contact"); sendPartial(); }
   if (cur === Q.length - 1) return finish();
   cur++; dir = 1; render(); scrollApp();
 }
@@ -150,9 +151,19 @@ function score() {
   return { p, t, alerta };
 }
 function pad(n) { return String(n).padStart(2, "0"); }
-function finish() {
-  const s = score(), c = A.contato, d = new Date();
-  const row = {
+function sendRow(row) {
+  if (!CONFIG.planilhaUrl) return;
+  fetch(CONFIG.planilhaUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) }).catch(() => {});
+}
+/* contato gravado já na primeira tela, para não perder quem para no meio (uma vez por número) */
+function sendPartial() {
+  const n = A.contato.whatsapp;
+  try { if (sessionStorage.getItem("ac_parcial") === n) return; sessionStorage.setItem("ac_parcial", n); } catch (_) {}
+  sendRow(makeRow({ p: "", t: "INCOMPLETO", alerta: "Se houver outra linha com este WhatsApp, vale a outra" }));
+}
+function makeRow(s) {
+  const c = A.contato, d = new Date();
+  return {
     enviado_em: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
     nome: c.nome, whatsapp: c.whatsapp, empresa: c.empresa, instagram: c.instagram, cidade: c.cidade,
     ramo: A.ramo, ramo_outro: A.ramo_outro || "", o_que_vende: A.o_que_vende, ticket: A.ticket, origem: A.origem,
@@ -161,10 +172,11 @@ function finish() {
     interesses: (A.interesses || []).join("; "), pontos: s.p, temperatura: s.t, alerta: s.alerta,
     utm_source: UTM.utm_source || "", utm_campaign: UTM.utm_campaign || "", utm_content: UTM.utm_content || ""
   };
+}
+function finish() {
+  const s = score(), c = A.contato, row = makeRow(s);
   try { const all = JSON.parse(localStorage.getItem("ac_leads") || "[]"); all.push(row); localStorage.setItem("ac_leads", JSON.stringify(all)); } catch (_) {}
-  if (CONFIG.planilhaUrl) {
-    fetch(CONFIG.planilhaUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) }).catch(() => {});
-  }
+  sendRow(row);
   track("Lead", { content_name: s.t });
   document.getElementById("app-prog").style.width = "100%";
   document.getElementById("app-n").textContent = Q.length;

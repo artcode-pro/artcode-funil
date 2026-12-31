@@ -14,8 +14,10 @@ ANTES DE ANUNCIAR (tudo em assets/config.js):
 - liberarFaltando: segundos antes do fim em que o botão aparece. Hoje 30.
 - whatsapp: seu número com DDI e DDD, só números. Vazio = o botão "me chame agora" do fim não aparece.
 - planilhaUrl: URL do Apps Script. ENQUANTO ESTIVER VAZIO, AS RESPOSTAS NÃO CHEGAM PARA VOCÊ.
-- pixelId: ID do Pixel do Facebook. Dispara PageView, ViewContent (VSL com som), VSLLiberado (botão liberou), InitiateCheckout (cliques nos botões), Contact (1ª tela) e Lead (envio).
+- pixelId: ID do Pixel do Facebook. Dispara PageView, ViewContent (VSL com som), VSL10s, VSL30s e VSL60s (até onde assistiu), VSLLiberado (botão liberou), InitiateCheckout (cliques nos botões), Contact (1ª tela) e Lead (envio).
 - precoFaixa: "R$ 2 mil" no FAQ e na pergunta de investimento.
+
+CONTATO INCOMPLETO: quem preenche a 1ª tela já entra na planilha com temperatura INCOMPLETO. Quem termina ganha uma segunda linha, com tudo. Mesmo WhatsApp em duas linhas = vale a completa.
 
 PONTOS (o cliente não vê): ticket 0-3, frequência 0-2, anúncios 0-3, prazo 0-3, investimento 0-3, decisor 0-2. Total 0 a 16.
 QUENTE 11-16, MORNO 6-10, FRIO 0-5. "Estou só pesquisando" ou "Não cabe neste momento" = no máximo MORNO.
