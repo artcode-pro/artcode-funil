@@ -12,7 +12,7 @@ const UTM = (() => {
   try { sessionStorage.setItem("ac_utm", JSON.stringify(saved)); localStorage.setItem("ac_utm", JSON.stringify(saved)); } catch (_) {}
   return saved;
 })();
-const qsUTM = (() => { const p = new URLSearchParams(); Object.entries(UTM).forEach(([k, v]) => p.set(k, v)); if (document.documentElement.classList.contains("t-claro")) p.set("tema", "claro"); const s = p.toString(); return s ? "?" + s : ""; })();
+const qsUTM = (() => { const p = new URLSearchParams(); Object.entries(UTM).forEach(([k, v]) => p.set(k, v)); if (["claro", "preto"].includes(qTema.get("tema"))) p.set("tema", qTema.get("tema")); const s = p.toString(); return s ? "?" + s : ""; })();
 /* versão por nicho (?nicho=dentista): troca os textos marcados com data-n-<nicho> */
 const NICHO = /^[a-z]{3,20}$/.test(UTM.nicho || "") ? UTM.nicho : "";
 if (NICHO) {

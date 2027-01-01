@@ -92,3 +92,13 @@
 
 .t-claro .foot-big { color: #FCE6E8; }
 .t-claro .mbar .btn { box-shadow: 0 0 0 2px #fff, 0 18px 40px -16px rgba(208, 2, 27, .8); }
+
+/* página da VSL */
+.t-claro .vsl-checks { color: var(--ink); }
+.t-claro .vsl-checks li i { color: #fff; }
+.t-claro .player { box-shadow: 0 0 0 8px #fff, 0 0 0 9px #F3C4C9, 0 50px 100px -40px rgba(208, 2, 27, .6); }
+.t-claro .player:fullscreen { box-shadow: none; }
+.t-claro .gate-lock { background: #fff; border-color: #EBA9B0; color: var(--muted); }
+.t-claro .gate-lock b, .t-claro .gate-lock small em, .t-claro .gate-note b { color: var(--ink); }
+.t-claro .gate-lock .ring .bg { stroke: #FBE3E5; }
+.t-claro .gate-lock .ring span { color: var(--red); }

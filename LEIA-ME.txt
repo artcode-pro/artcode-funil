@@ -27,6 +27,6 @@ VERSÕES POR NICHO (no fim do link):
 - Dentista: index.html?nicho=dentista (começa na VSL)
 - Corretor: tsl.html?nicho=corretor (pula a VSL, porque o vídeo mostra dentista)
 
-TEMA BRANCO E VERMELHO (teste): acrescente &tema=claro no link da tsl.html ou do formulario.html. As cores ficam em assets/claro.css.
+CORES: com ?nicho= no link, a página sai em branco e vermelho. Para a versão preta, acrescente &tema=preto. As cores ficam em assets/claro.css.
 
 Links dos anúncios: termine com ?utm_source=facebook&utm_campaign=NOME&utm_content=criativo1 (troque por criativo de cada vídeo).

@@ -409,6 +409,7 @@ a { color: inherit; }
 .gate-lock { display: flex; align-items: center; gap: 14px; border-radius: 999px; padding: 10px 22px 10px 10px; background: #141414; border: 1px dashed #3A3A3A; color: #A8A8A8; transition: opacity .4s, transform .5s var(--ease); }
 .gate-lock .ring { width: 54px; height: 54px; flex: none; position: relative; }
 .gate-lock .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.gate-lock .ring span svg { position: static; transform: none; }
 .gate-lock .ring circle { fill: none; stroke-width: 4; }
 .gate-lock .ring .bg { stroke: #2A2A2A; }
 .gate-lock .ring .fg { stroke: var(--red); stroke-linecap: round; stroke-dasharray: 150.8; stroke-dashoffset: 150.8; transition: stroke-dashoffset .5s linear; }
@@ -427,7 +428,7 @@ a { color: inherit; }
 
 @media (max-width: 900px) {
   .vsl-hero { padding: 26px 0 50px; }
-  .vsl-hero h1.disp { font-size: clamp(26px, 8vw, 44px); }
+  .vsl-hero h1.disp { font-size: clamp(20px, 6.6vw, 44px); }
   .vsl-hero .wrap { grid-template-columns: 1fr; grid-template-areas: "copy" "player" "checks"; text-align: center; }
   .vsl-copy h1 { font-size: clamp(28px, 7.4vw, 44px); margin: 16px auto 0; }
   .vsl-copy .sub { display: none; }
