@@ -1,0 +1,94 @@
+/* Tema branco e vermelho (?tema=claro no link). Só vale quando o <html> tem a classe t-claro. */
+.t-claro { --ink: #17090B; --line: #F0DEE0; --line-d: #F0DEE0; --paper: #FFF5F6; --char: #fff; --muted: #66585A; --muted-d: #75686A; --pink: #FFD0D5; }
+.t-claro body { background: #fff; color: var(--ink); }
+.t-claro .paper, .t-claro .white { color: var(--ink); }
+
+/* topo e primeira tela */
+.t-claro .top { background: rgba(255, 255, 255, .88); }
+.t-claro .top .back-link { color: var(--muted); }
+.t-claro .top .back-link:hover { color: var(--red); }
+.t-claro .hero { background: linear-gradient(#fff 55%, #FFEDEF); }
+.t-claro .hero::before { background-image: linear-gradient(rgba(208, 2, 27, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(208, 2, 27, .08) 1px, transparent 1px); }
+.t-claro .hero::after { background: radial-gradient(closest-side, rgba(208, 2, 27, .1), transparent); }
+.t-claro .pill { background: #fff; border-color: #F3C4C9; color: var(--red); font-weight: 700; }
+.t-claro .pill i, .t-claro .pill i::after { background: var(--red); }
+.t-claro .hero .sub { color: #4A3D3F; }
+.t-claro .hero-cta small b { color: var(--ink); }
+.t-claro .band { color: #fff; }
+.t-claro .band-track i { background: #fff; }
+
+/* cartões */
+.t-claro .q .mark { background: #FFE9EB; color: var(--red); }
+.t-claro .q.ok .mark { background: var(--red); color: #fff; }
+.t-claro .q .ans { color: var(--ink); }
+.t-claro .demo-list .i { background: var(--red); }
+.t-claro .m-bar, .t-claro .mm-body div { background: #FFF1F2; }
+
+/* blocos vermelhos: conversa e chamada final */
+.t-claro .chat-sec, .t-claro .final { background: var(--red); color: #fff; }
+.t-claro .chat-sec .kick, .t-claro .final .kick { color: #fff; }
+.t-claro .chat-sec .kick::before, .t-claro .final .kick::before { background: #fff; }
+.t-claro .chat-sec .disp em, .t-claro .final .disp em, .t-claro .guar h2 em { color: var(--pink); }
+.t-claro .chat-sec p.big b { color: var(--pink); }
+.t-claro .final::before { background: radial-gradient(closest-side, rgba(255, 255, 255, .18), transparent); }
+.t-claro .final p, .t-claro .final small { color: #FFE8EA; }
+.t-claro .final .btn-red { background: #fff; color: var(--red); box-shadow: 0 18px 40px -16px rgba(60, 0, 8, .6); }
+.t-claro .final .btn-red:hover { background: #FFF1F2; }
+.t-claro .final .btn-red .ar { background: var(--red); color: #fff; }
+.t-claro .final .shine::after { background: linear-gradient(105deg, transparent 35%, rgba(208, 2, 27, .18) 50%, transparent 65%); }
+.t-claro .chat { background: #fff; border-color: #fff; color: var(--ink); box-shadow: 0 40px 70px -40px rgba(60, 0, 8, .7); }
+.t-claro .chat-top { border-color: var(--line); }
+.t-claro .chat-top .av { background: #FFE0E3; color: var(--red); }
+.t-claro .chat-top small, .t-claro .msg.sys { color: var(--muted); }
+.t-claro .chat-top .tag { background: #F1EBEC; color: var(--muted); }
+.t-claro .msg.in { background: #F5F0F1; }
+.t-claro .msg.out { background: #FFDCE0; }
+.t-claro .msg small { color: var(--muted); }
+.t-claro .msg.end { background: #F1EBEC; color: var(--red-h); }
+
+/* celular */
+.t-claro .phone { background: #fff; box-shadow: 0 0 0 1px #EBCFD2, 0 60px 110px -45px rgba(208, 2, 27, .5), 0 0 0 10px #FFF1F2; }
+.t-claro .screen { box-shadow: inset 0 0 0 1px var(--line); }
+.t-claro .lp { background: #fff; color: var(--ink); }
+.t-claro .lp-hero { background: var(--red); color: #fff; margin-bottom: 10px; padding: 52px 18px 14px; }
+.t-claro .lp-hero .t { color: var(--pink); }
+.t-claro .lp-hero p { color: #FFE8EA; }
+.t-claro .lp-row { background: #fff; border-color: var(--line); padding: 8px 12px; margin-bottom: 8px; }
+.t-claro .lp-row small { color: var(--muted); }
+.t-claro .lp-row .ic { background: #FFE9EB; color: var(--red); }
+.t-claro .lp-cta { color: #fff; }
+.t-claro .lp-cta .w { background: #fff; color: var(--red); }
+
+/* como funciona */
+.t-claro .sec.on-dark:not(.chat-sec) .kick { color: var(--red); }
+.t-claro .sec.on-dark:not(.chat-sec) .kick::before { background: var(--red); }
+.t-claro .on-dark .lede { color: var(--muted); }
+.t-claro .step .num { -webkit-text-stroke-color: var(--red); }
+.t-claro .step .bar { background: #FBE3E5; }
+.t-claro .step .t { color: var(--ink); }
+
+/* garantia e honestidade */
+.t-claro .guar::before { background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .07) 0 22px, transparent 22px 44px); }
+.t-claro .stamp { background: #fff; color: var(--red); }
+.t-claro .stamp text { fill: var(--red); }
+.t-claro .stamp b span { color: var(--muted); }
+.t-claro .hcol.dark { background: var(--red); border-color: var(--red); }
+.t-claro .hcol.dark li i { background: #fff; color: var(--red); }
+.t-claro .fq button { color: var(--ink); }
+.t-claro .fq button i { border-color: var(--red); color: var(--red); }
+.t-claro .fq.open button i { color: #fff; }
+
+/* formulário */
+.t-claro .form-sec { background: linear-gradient(#FFF5F6, #fff); }
+.t-claro .form-sec::before { background: radial-gradient(closest-side, rgba(208, 2, 27, .1), transparent); }
+.t-claro .form-sec .kick { color: var(--red); }
+.t-claro .form-sec .kick::before { background: var(--red); }
+.t-claro .form-side ul { color: var(--ink); }
+.t-claro .form-side li i { color: #fff; }
+.t-claro .app { color: var(--ink); border: 1px solid var(--line); box-shadow: 0 50px 100px -55px rgba(208, 2, 27, .55); }
+.t-claro .app-prog { background: #FBE3E5; }
+.t-claro .opt:hover, .t-claro .fld input:focus, .t-claro .fld textarea:focus { border-color: var(--red); }
+.t-claro .app-foot .hint { color: var(--muted); }
+
+.t-claro .foot-big { color: #FCE6E8; }
+.t-claro .mbar .btn { box-shadow: 0 0 0 2px #fff, 0 18px 40px -16px rgba(208, 2, 27, .8); }

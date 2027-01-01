@@ -12,13 +12,14 @@ const UTM = (() => {
   try { sessionStorage.setItem("ac_utm", JSON.stringify(saved)); localStorage.setItem("ac_utm", JSON.stringify(saved)); } catch (_) {}
   return saved;
 })();
-const qsUTM = (() => { const p = new URLSearchParams(); Object.entries(UTM).forEach(([k, v]) => p.set(k, v)); const s = p.toString(); return s ? "?" + s : ""; })();
+const qsUTM = (() => { const p = new URLSearchParams(); Object.entries(UTM).forEach(([k, v]) => p.set(k, v)); if (document.documentElement.classList.contains("t-claro")) p.set("tema", "claro"); const s = p.toString(); return s ? "?" + s : ""; })();
 /* versão por nicho (?nicho=dentista): troca os textos marcados com data-n-<nicho> */
 const NICHO = /^[a-z]{3,20}$/.test(UTM.nicho || "") ? UTM.nicho : "";
 if (NICHO) {
   document.documentElement.classList.add("n-" + NICHO);
   document.querySelectorAll(`[data-n-${NICHO}]`).forEach(el => { el.innerHTML = el.getAttribute(`data-n-${NICHO}`); });
 }
+if (NICHO === "corretor") document.querySelectorAll(".brand").forEach(a => a.setAttribute("href", "tsl.html")); // a VSL mostra dentista
 document.querySelectorAll("a[data-keep]").forEach(a => { const [path, hash] = a.getAttribute("href").split("#"); a.href = path + qsUTM + (hash ? "#" + hash : ""); });
 
 /* pixel */
