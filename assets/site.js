@@ -32,7 +32,7 @@ document.querySelectorAll("[data-cta]").forEach(a => a.addEventListener("click",
 
 /* faixa de ramos */
 if ($("band")) {
-  const ramos = NICHO === "dentista" ? ["Clínicas odontológicas", "Implantes", "Ortodontia", "Estética dental", "Harmonização", "Consultórios", "Alto valor"] : ["Corretores", "Imobiliárias", "Clínicas", "Hotéis e pousadas", "Consórcio", "Energia solar", "Móveis planejados", "Advocacia", "Alto valor"];
+  const ramos = NICHO === "corretor" ? ["Corretores autônomos", "Imobiliárias", "Lançamentos", "Alto padrão", "Loteamentos", "Imóveis na planta", "Locação"] : NICHO === "dentista" ? ["Clínicas odontológicas", "Implantes", "Ortodontia", "Estética dental", "Harmonização", "Consultórios", "Alto valor"] : ["Corretores", "Imobiliárias", "Clínicas", "Hotéis e pousadas", "Consórcio", "Energia solar", "Móveis planejados", "Advocacia", "Alto valor"];
   const half = ramos.map(r => `<span>${r}<i></i></span>`).join("");
   $("band").innerHTML = half + half;
 }

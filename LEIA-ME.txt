@@ -23,4 +23,8 @@ PONTOS (o cliente não vê): ticket 0-3, frequência 0-2, anúncios 0-3, prazo 0
 QUENTE 11-16, MORNO 6-10, FRIO 0-5. "Estou só pesquisando" ou "Não cabe neste momento" = no máximo MORNO.
 "Muda toda semana" preenche a coluna alerta.
 
+VERSÕES POR NICHO (no fim do link):
+- Dentista: index.html?nicho=dentista (começa na VSL)
+- Corretor: tsl.html?nicho=corretor (pula a VSL, porque o vídeo mostra dentista)
+
 Links dos anúncios: termine com ?utm_source=facebook&utm_campaign=NOME&utm_content=criativo1 (troque por criativo de cada vídeo).
