@@ -56,10 +56,10 @@ function render() {
   let h = `<div class="scr${dir < 0 ? " back" : ""}"><div class="grp">${esc(q.grp)}</div><h3>${esc(title)}</h3>${q.help ? `<p class="help">${esc(q.help)}</p>` : `<p class="help"></p>`}`;
   if (q.type === "contact") {
     const v = A.contato || {};
-    const f = (id, label, ph, extra = "") => `<div class="fld" data-f="${id}"><label for="f-${id}">${label}</label><input id="f-${id}" ${extra} placeholder="${ph}" value="${esc(v[id] || "")}"><span class="e"></span></div>`;
+    const f = (id, label, ph, extra = "", after = "") => `<div class="fld" data-f="${id}"><label for="f-${id}">${label}</label><input id="f-${id}" ${extra} placeholder="${ph}" value="${esc(v[id] || "")}"><span class="e"></span>${after}</div>`;
     h += f("nome", "Seu nome", "Como você quer ser chamado", 'autocomplete="name"');
     h += `<div class="row2">${f("whatsapp", "WhatsApp com DDD", "(00) 00000-0000", 'inputmode="tel" autocomplete="tel"')}${f("empresa", "Nome da empresa", "Como aparece para o cliente", 'autocomplete="organization"')}</div>`;
-    h += `<div class="row2">${f("instagram", "Instagram da empresa", "@suaempresa ou “não tenho”", 'autocapitalize="off"')}${f("cidade", "Cidade", "Cidade e estado", 'autocomplete="address-level2"')}</div>`;
+    h += `<div class="row2">${f("instagram", "Instagram da empresa", "@suaempresa ou “não tenho”", 'autocapitalize="off"')}${f("cep", "CEP da empresa", "00000-000", 'inputmode="numeric" autocomplete="postal-code" maxlength="9"', '<span class="ok-msg" id="cep-ok"></span>')}</div>`;
     h += `<p class="consent">Ao continuar, você aceita que a Art Code fale com você pelo WhatsApp sobre o seu modelo.</p>`;
   } else if (q.type === "text") {
     h += `<div class="fld" data-f="${q.id}"><textarea id="f-${q.id}" rows="${q.long ? 4 : 2}" placeholder="${esc(q.ph || "")}">${esc(A[q.id] || "")}</textarea><span class="e"></span></div>`;
@@ -95,21 +95,110 @@ function render() {
   }));
   const wa = body.querySelector("#f-whatsapp");
   if (wa) wa.addEventListener("input", () => { wa.value = maskPhone(wa.value); });
+  const cep = body.querySelector("#f-cep");
+  if (cep) {
+    const ver = () => {
+      const d = cep.value.replace(/\D/g, "").slice(0, 8), out = body.querySelector("#cep-ok");
+      cep.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+      out.textContent = ""; setErr("cep", "");
+      if (d.length !== 8) return;
+      out.textContent = "Conferindo…";
+      buscaCep(d).then(r => {
+        if (!cep.isConnected || cep.value.replace(/\D/g, "") !== d) return;
+        out.textContent = r.ok ? "✓ " + r.cidade : "";
+        if (r.ok === false) setErr("cep", CEP_ERRO);
+      });
+    };
+    cep.addEventListener("input", ver);
+    if (cep.value) ver();
+  }
   const first = body.querySelector("input, textarea");
   if (first && !matchMedia("(hover: none)").matches && started) first.focus({ preventScroll: true });
+}
+
+/* CEP: vale o ViaCEP. A BrasilAPI só entra se ele estiver fora do ar, porque aceita alguns CEPs falsos. ok: true existe, false não existe, null não deu para conferir */
+const CEP_ERRO = "Esse CEP não existe. Confira os números";
+const CEPS = {};
+async function pega(url) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 5000);
+  try { const r = await fetch(url, { signal: c.signal }); return { status: r.status, j: await r.json().catch(() => null) }; }
+  catch (_) { return { status: 0, j: null }; }
+  finally { clearTimeout(t); }
+}
+function buscaCep(d) {
+  if (!CEPS[d]) CEPS[d] = (async () => {
+    if (/^(\d)\1{7}$/.test(d)) return { ok: false };
+    const a = await pega(`https://viacep.com.br/ws/${d}/json/`);
+    if (a.j && a.j.localidade) return { ok: true, cidade: `${a.j.localidade}/${a.j.uf}` };
+    if (a.j && a.j.erro) return { ok: false };
+    const b = await pega(`https://brasilapi.com.br/api/cep/v1/${d}`);
+    if (b.j && b.j.city) return { ok: true, cidade: `${b.j.city}/${b.j.state}` };
+    if (b.status === 404) return { ok: false };
+    delete CEPS[d];
+    return { ok: null };
+  })();
+  return CEPS[d];
+}
+
+/* WhatsApp: DDD que existe e número possível. Se o número está ativo, só quem responde confirma. */
+const DDDS = new Set("11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99".split(" "));
+function erroFone(d) {
+  if (d.length < 10 || d.length > 11) return "Confira o número com DDD";
+  if (!DDDS.has(d.slice(0, 2))) return `O DDD ${d.slice(0, 2)} não existe`;
+  const n = d.slice(2);
+  if (n.length === 9 ? n[0] !== "9" : !/[2-5]/.test(n[0])) return n.length === 9 ? "Celular começa com 9 depois do DDD" : "Falta um número: celular tem 9 dígitos depois do DDD";
+  if (/^9?(\d)\1{7}$/.test(n) || "01234567890".includes(n.slice(-8)) || "09876543210".includes(n.slice(-8))) return "Esse número não parece real. Confira";
+  return "";
+}
+
+/* Instagram: aceita @perfil, link do perfil ou "não tenho" */
+function limpaInsta(s) {
+  s = s.trim();
+  if (/^n[ãa]o(\s+tenho)?\.?$/i.test(s)) return "não tenho";
+  s = s.replace(/^https?:\/\//i, "").replace(/^(www\.)?instagram\.com\//i, "").split(/[/?#]/)[0].replace(/^@+/, "");
+  return /^(?!.*\.\.)[a-z0-9_](?:[a-z0-9._]{0,28}[a-z0-9_])?$/i.test(s) ? "@" + s : "";
+}
+
+/* janela de confirmação: resolve true no OK, false em Corrigir */
+function confirma(c) {
+  return new Promise(ok => {
+    const d = document.createElement("dialog");
+    d.className = "conf"; d.setAttribute("aria-labelledby", "conf-t");
+    const temInsta = c.instagram !== "não tenho";
+    d.innerHTML = `<h3 id="conf-t">Está tudo certo?</h3>
+      <p>Verifique se realmente ${temInsta ? "esses são o seu WhatsApp e o seu Instagram" : "esse é o seu WhatsApp"}. Aperte OK se está tudo certo.</p>
+      <dl><div><dt>WhatsApp</dt><dd>${esc(c.whatsapp)}</dd></div><div><dt>Instagram</dt><dd>${esc(c.instagram)}</dd></div></dl>
+      <div class="conf-b"><button type="button" class="conf-no">Corrigir</button><button type="button" class="btn btn-red" autofocus>OK, está certo<span class="ar"><svg width="14" height="14"><use href="#arr"/></svg></span></button></div>`;
+    document.body.appendChild(d);
+    const fim = v => { d.close(); d.remove(); ok(v); };
+    d.querySelector(".btn").addEventListener("click", () => fim(true));
+    d.querySelector(".conf-no").addEventListener("click", () => fim(false));
+    d.addEventListener("cancel", e => { e.preventDefault(); fim(false); });
+    d.showModal();
+  });
+}
+async function conferirContato() {
+  const c = A.contato, d = c.cep.replace(/\D/g, ""), r = await buscaCep(d);
+  if (r.ok === false) { setErr("cep", CEP_ERRO); return false; }
+  c.cidade = r.ok ? `${r.cidade} · CEP ${c.cep}` : `CEP ${c.cep} (não conferido)`;
+  if (await confirma(c)) return true;
+  const i = body.querySelector("#f-whatsapp"); if (i) i.focus();
+  return false;
 }
 
 function setErr(name, msg) { const f = body.querySelector(`[data-f="${name}"]`); if (!f) return; f.classList.toggle("err", !!msg); f.querySelector(".e").textContent = msg || ""; }
 function collect() {
   const q = Q[cur];
   if (q.type === "contact") {
-    const v = {}; ["nome", "whatsapp", "empresa", "instagram", "cidade"].forEach(k => { v[k] = body.querySelector("#f-" + k).value.trim(); });
+    const v = {}; ["nome", "whatsapp", "empresa", "instagram", "cep"].forEach(k => { v[k] = body.querySelector("#f-" + k).value.trim(); });
     A.contato = v;
     let ok = true;
-    const need = { nome: "Escreva o seu nome", empresa: "Escreva o nome da empresa", instagram: "Escreva o @ ou “não tenho”", cidade: "Escreva a cidade" };
+    const need = { nome: "Escreva o seu nome", empresa: "Escreva o nome da empresa", instagram: "Escreva o @ ou “não tenho”" };
     Object.keys(need).forEach(k => { const bad = v[k].length < 2; setErr(k, bad ? need[k] : ""); if (bad) ok = false; });
     if (v.nome.length >= 2 && /[\d@]|\.[a-z]{2,3}\b/i.test(v.nome)) { setErr("nome", "Escreva só o seu nome, sem números ou site"); ok = false; }
-    const d = normPhone(v.whatsapp); v.whatsapp = maskPhone(d); const badW = d.length < 10 || d.length > 11; setErr("whatsapp", badW ? "Confira o número com DDD" : ""); if (badW) ok = false;
+    const d = normPhone(v.whatsapp); v.whatsapp = maskPhone(d); const badW = erroFone(d); setErr("whatsapp", badW); if (badW) ok = false;
+    if (v.instagram.length >= 2) { const ig = limpaInsta(v.instagram); if (ig) v.instagram = ig; else { setErr("instagram", "Escreva só o @ do perfil ou “não tenho”"); ok = false; } }
+    const badC = v.cep.replace(/\D/g, "").length !== 8; if (badC) { setErr("cep", "Escreva os 8 números do CEP"); ok = false; }
     return ok;
   }
   if (q.type === "text") {
@@ -124,8 +213,15 @@ function collect() {
 }
 function shake() { const o = body.querySelector(".opts"); if (!o || REDUCE) return; o.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }], { duration: 300 }); }
 let started = false;
-function advance() {
-  if (!collect()) return;
+let ocupado = false;
+async function advance() {
+  if (ocupado || !collect()) return;
+  if (cur === 0) {
+    ocupado = true; nextB.classList.add("espera");
+    let ok = false;
+    try { ok = await conferirContato(); } finally { ocupado = false; nextB.classList.remove("espera"); }
+    if (!ok) return;
+  }
   if (cur === 0 && !started) { started = true; }
   if (cur === 0) { track("Contact"); sendPartial(); }
   if (cur === Q.length - 1) return finish();
